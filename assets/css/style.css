@@ -1,0 +1,192 @@
+/* Banner Carousel Styles */
+.banner-carousel .carousel-item {
+    height: 600px;
+    background-position: center;
+    background-size: cover;
+}
+
+.banner-carousel .carousel-caption {
+    background: rgba(0, 0, 0, 0.5);
+    padding: 2rem;
+    border-radius: 10px;
+}
+
+/* Collections Section Styles */
+.collections {
+    padding: 80px 0;
+    background-color: #f8f9fa;
+}
+
+.collection-card {
+    position: relative;
+    overflow: hidden;
+    border-radius: 15px;
+    background: white;
+    transition: transform 0.3s ease;
+    margin-bottom: 30px;
+}
+
+/* Ensure cards have enough height for cover images */
+.collection-card {
+    min-height: 360px;
+}
+
+.collection-card:hover {
+    transform: translateY(-10px);
+}
+
+.collection-info {
+    background: white;
+    border-top: 1px solid #eee;
+}
+
+.collection-card img {
+    transition: transform 0.3s ease;
+}
+
+.collection-card:hover img {
+    transform: scale(1.05);
+}
+
+.btn-dark {
+    padding: 10px 25px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    font-weight: 500;
+    transition: all 0.3s ease;
+}
+
+.collection-card img {
+    transition: transform 0.3s ease;
+}
+
+.collection-card:hover img {
+    transform: scale(1.05);
+}
+
+.collection-info {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    padding: 1.5rem;
+    background: linear-gradient(to top, rgba(0, 0, 0, 0.8), transparent);
+    color: white;
+    text-align: center;
+}
+
+/* Make the collection image cover the entire card inner area */
+.collection-card .collection-card-inner {
+    position: relative;
+    overflow: hidden;
+    padding: 0; /* allow image to fill the inner area */
+}
+.collection-card .collection-card-inner > img.coll-emoji {
+    position: absolute !important;
+    inset: 0 !important;
+    width: 100% !important;
+    height: 100% !important;
+    object-fit: cover !important;
+    border-radius: inherit !important;
+    z-index: 1;
+}
+.collection-card .collection-card-inner .collection-info {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    z-index: 3;
+}
+.collection-card .collection-card-inner .collection-tag {
+    position: absolute;
+    top: 12px;
+    right: 12px;
+    z-index: 4;
+}
+
+/* Best Sellers Section Styles */
+.best-sellers .card {
+    border: none;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+    transition: transform 0.3s ease;
+}
+
+.best-sellers .card:hover {
+    transform: translateY(-5px);
+}
+
+/* Testimonials Section Styles */
+.testimonials {
+    background: #f8f9fa;
+}
+
+.testimonial-item {
+    padding: 2rem;
+}
+
+.testimonial-item img {
+    width: 100px;
+    height: 100px;
+    object-fit: cover;
+}
+
+/* Instagram Reels Section Styles */
+.instagram-reels .reel-card {
+    border-radius: 10px;
+    overflow: hidden;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+}
+
+/* Founder Section Styles */
+.founder {
+    background: #fff;
+}
+
+.founder-quote {
+    font-size: 1.5rem;
+    font-style: italic;
+    color: #666;
+    margin: 1.5rem 0;
+}
+
+/* Footer Styles */
+footer {
+    background: linear-gradient(to right, #1a1a1a, #333);
+}
+
+footer .social-links a {
+    font-size: 1.2rem;
+    transition: color 0.3s ease;
+}
+
+footer .social-links a:hover {
+    color: #007bff !important;
+}
+
+footer form input {
+    background: rgba(255, 255, 255, 0.1);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    color: white;
+}
+
+/* Fallback promise card styles (applies if Lushara theme CSS doesn't load) */
+.promise {
+    padding: 60px 24px;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 30px;
+    align-items: center;
+    background: transparent;
+}
+.promise-card {
+    background: linear-gradient(135deg, #fdf2ee, #f7eed9);
+    border: 1px solid rgba(201,168,76,0.25);
+    padding: 36px 28px;
+    position: relative;
+}
+.promise-card h3 { font-family: inherit; font-size: 1.25rem; color: #2b2017; margin-bottom: 8px; }
+.promise-card p { color: #7a6145; font-size: 0.95rem; line-height: 1.6; }
+.promise-badge { position: absolute; bottom: -20px; right: -20px; width: 72px; height: 72px; border-radius: 50%; background: #c9a96e; color: #fff; display:flex; align-items:center; justify-content:center; box-shadow: 0 8px 20px rgba(0,0,0,0.12); }
+
+/* (Removed redundant .coll-emoji rules; image now absolutely covers the card inner) */
+
