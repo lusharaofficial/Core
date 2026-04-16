@@ -1,0 +1,52 @@
+{
+  "info": {
+    "name": "Lushara API - Categories",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "FetchCategory (GET)",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": "{{baseUrl}}/api/categories/FetchCategory"
+      }
+    },
+    {
+      "name": "CreateCategory (POST)",
+      "request": {
+        "method": "POST",
+        "header": [
+          { "key": "Content-Type", "value": "application/json" }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{ \"Name\": \"Forever Rings\", \"Description\": \"Anti-tarnish ring collection\" }"
+        },
+        "url": "{{baseUrl}}/api/categories/CreateCategory"
+      }
+    },
+    {
+      "name": "UpdateCategory (PUT)",
+      "request": {
+        "method": "PUT",
+        "header": [
+          { "key": "Content-Type", "value": "application/json" }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{ \"Id\": 1, \"Name\": \"Forever Rings Updated\", \"Description\": \"Updated description\" }"
+        },
+        "url": "{{baseUrl}}/api/categories/UpdateCategory"
+      }
+    },
+    {
+      "name": "DeleteCategory (DELETE)",
+      "request": {
+        "method": "DELETE",
+        "header": [],
+        "url": "{{baseUrl}}/api/categories/DeleteCategory/1"
+      }
+    }
+  ]
+}

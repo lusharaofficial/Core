@@ -1,0 +1,1550 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Lushara Jewels — Demi-Fine Anti-Tarnish Jewelry</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,700;0,900;1,400;1,700&family=DM+Sans:ital,wght@0,200;0,300;0,400;0,500;1,300&family=Bodoni+Moda:ital,wght@0,400;0,600;1,400;1,600&display=swap" rel="stylesheet">
+<style>
+:root {
+  --noir: #0e0608;
+  --noir2: #1a0c10;
+  --deep-rose: #2d0f18;
+  --rose: #8b2d42;
+  --rose-mid: #c45c76;
+  --blush: #e8a4b4;
+  --blush-light: #f5d8e0;
+  --ivory: #fdf6f0;
+  --cream: #f9ede8;
+  --gold: #c9a96e;
+  --gold-light: #e8d5a8;
+  --gold-bright: #f0c060;
+  --gold-dark: #a07040;
+  --champagne: #f5e8c8;
+}
+
+*, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: 'DM Sans', sans-serif;
+  background: var(--noir);
+  color: var(--ivory);
+  overflow-x: hidden;
+  cursor: none;
+}
+
+/* ── CUSTOM CURSOR ── */
+.cursor-dot {
+  width: 8px; height: 8px;
+  background: var(--gold-bright);
+  border-radius: 50%;
+  position: fixed; top: 0; left: 0;
+  pointer-events: none; z-index: 9999;
+  transform: translate(-50%, -50%);
+  transition: transform 0.1s;
+}
+.cursor-ring {
+  width: 36px; height: 36px;
+  border: 1px solid var(--gold);
+  border-radius: 50%;
+  position: fixed; top: 0; left: 0;
+  pointer-events: none; z-index: 9998;
+  transform: translate(-50%, -50%);
+  transition: all 0.18s ease;
+  opacity: 0.6;
+}
+.cursor-ring.expand { width: 60px; height: 60px; opacity: 0.3; border-color: var(--gold-bright); }
+
+/* ── NOISE OVERLAY ── */
+body::before {
+  content: '';
+  position: fixed; inset: 0; z-index: 0;
+  pointer-events: none;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.04'/%3E%3C/svg%3E");
+  opacity: 0.6;
+}
+
+/* ── ANNOUNCEMENT ── */
+.announcement {
+  position: relative; z-index: 10;
+  background: linear-gradient(90deg, var(--gold-dark) 0%, var(--gold) 40%, var(--gold-bright) 60%, var(--gold) 80%, var(--gold-dark) 100%);
+  background-size: 200% 100%;
+  animation: shimmer 4s linear infinite;
+  color: var(--noir);
+  text-align: center; padding: 11px;
+  font-size: 10px; letter-spacing: 4px; text-transform: uppercase; font-weight: 500;
+}
+@keyframes shimmer { 0% { background-position: 200% 0; } 100% { background-position: -200% 0; } }
+
+/* ── NAV ── */
+nav {
+  position: fixed; top: 36px; left: 0; right: 0; z-index: 1000;
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 0 60px;
+  mix-blend-mode: normal;
+}
+.nav-inner {
+  display: flex; align-items: center; justify-content: space-between;
+  width: 100%;
+  background: rgba(14,6,8,0.6);
+  backdrop-filter: blur(20px) saturate(1.5);
+  border: 1px solid rgba(201,169,110,0.15);
+  padding: 16px 40px;
+}
+.nav-links { display: flex; gap: 36px; list-style: none; }
+.nav-links a {
+  text-decoration: none; color: rgba(253,246,240,0.6);
+  font-size: 10px; letter-spacing: 3px; text-transform: uppercase; font-weight: 400;
+  transition: color 0.3s; position: relative;
+}
+.nav-links a::after {
+  content: ''; position: absolute; bottom: -4px; left: 0; right: 0;
+  height: 1px; background: var(--gold);
+  transform: scaleX(0); transition: transform 0.3s; transform-origin: left;
+}
+.nav-links a:hover { color: var(--gold-light); }
+.nav-links a:hover::after { transform: scaleX(1); }
+
+.logo {
+  font-family: 'Playfair Display', serif;
+  font-size: 22px; font-weight: 700; letter-spacing: 10px;
+  color: var(--ivory); text-transform: uppercase; text-decoration: none;
+  background: linear-gradient(135deg, var(--ivory) 0%, var(--gold-light) 50%, var(--ivory) 100%);
+  background-size: 200%;
+  -webkit-background-clip: text; background-clip: text;
+  -webkit-text-fill-color: transparent;
+  animation: textShimmer 5s linear infinite;
+}
+@keyframes textShimmer { 0%,100%{background-position:0%} 50%{background-position:100%} }
+
+.nav-right { display: flex; align-items: center; gap: 24px; }
+.nav-right a {
+  color: rgba(253,246,240,0.6); text-decoration: none;
+  font-size: 10px; letter-spacing: 2px; text-transform: uppercase;
+  transition: color 0.2s;
+}
+.nav-right a:hover { color: var(--gold); }
+.nav-cta {
+  background: linear-gradient(135deg, var(--gold-dark), var(--gold));
+  color: var(--noir) !important;
+  padding: 9px 22px; font-weight: 500; letter-spacing: 2px;
+  border: none; cursor: pointer; text-decoration: none !important;
+  font-size: 9px; text-transform: uppercase;
+  transition: all 0.3s; display: inline-block;
+}
+.nav-cta:hover { background: linear-gradient(135deg, var(--gold), var(--gold-bright)); transform: translateY(-1px); }
+
+/* ── HERO ── */
+.hero {
+  min-height: 100vh;
+  position: relative;
+  display: grid; grid-template-columns: 55% 45%;
+  overflow: hidden;
+}
+
+/* Left dark side */
+.hero-left {
+  background: var(--noir);
+  display: flex; flex-direction: column; justify-content: center;
+  padding: 160px 80px 100px;
+  position: relative; z-index: 2;
+}
+
+.hero-left::after {
+  content: '';
+  position: absolute; right: -1px; top: 0; bottom: 0; width: 120px;
+  background: linear-gradient(90deg, transparent, var(--deep-rose));
+  z-index: 1;
+  pointer-events: none;
+}
+
+/* Decorative ring behind text */
+.hero-ring {
+  position: absolute; top: 50%; left: -180px;
+  transform: translateY(-50%);
+  width: 500px; height: 500px;
+  border: 1px solid rgba(201,169,110,0.08);
+  border-radius: 50%;
+}
+.hero-ring::before {
+  content: '';
+  position: absolute; inset: 40px;
+  border: 1px solid rgba(201,169,110,0.06);
+  border-radius: 50%;
+}
+.hero-ring::after {
+  content: '';
+  position: absolute; inset: 80px;
+  border: 1px solid rgba(201,169,110,0.04);
+  border-radius: 50%;
+}
+
+.hero-eyebrow {
+  display: flex; align-items: center; gap: 14px;
+  margin-bottom: 32px;
+}
+.hero-line { width: 40px; height: 1px; background: var(--gold); }
+.hero-tag {
+  font-size: 9px; letter-spacing: 5px; text-transform: uppercase;
+  color: var(--gold); font-weight: 400;
+}
+
+.hero-title {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(56px, 6.5vw, 96px);
+  font-weight: 900; line-height: 0.95;
+  color: var(--ivory);
+  margin-bottom: 36px;
+  position: relative; z-index: 2;
+}
+.hero-title .italic-line {
+  font-style: italic; font-weight: 400;
+  color: transparent;
+  -webkit-text-stroke: 1px var(--gold-light);
+  display: block;
+}
+.hero-title .solid-line { display: block; }
+
+.hero-desc {
+  font-size: 14px; line-height: 1.9; font-weight: 300;
+  color: rgba(253,246,240,0.5);
+  max-width: 380px; margin-bottom: 48px;
+  letter-spacing: 0.3px;
+}
+
+.hero-actions { display: flex; gap: 16px; align-items: center; flex-wrap: wrap; }
+
+.btn-hero-primary {
+  background: linear-gradient(135deg, var(--rose) 0%, var(--rose-mid) 100%);
+  color: var(--ivory); text-decoration: none;
+  padding: 18px 44px;
+  font-size: 10px; letter-spacing: 4px; text-transform: uppercase; font-weight: 400;
+  border: none; cursor: pointer; display: inline-block;
+  position: relative; overflow: hidden;
+  transition: transform 0.3s, box-shadow 0.3s;
+  box-shadow: 0 8px 32px rgba(139,45,66,0.4);
+}
+.btn-hero-primary::before {
+  content: '';
+  position: absolute; inset: 0;
+  background: linear-gradient(135deg, var(--rose-mid), var(--blush));
+  opacity: 0; transition: opacity 0.3s;
+}
+.btn-hero-primary:hover { transform: translateY(-3px); box-shadow: 0 16px 48px rgba(139,45,66,0.5); }
+.btn-hero-primary:hover::before { opacity: 1; }
+.btn-hero-primary span { position: relative; z-index: 1; }
+
+.btn-hero-ghost {
+  background: transparent; color: rgba(253,246,240,0.6);
+  padding: 17px 36px;
+  font-size: 10px; letter-spacing: 3px; text-transform: uppercase;
+  border: 1px solid rgba(201,169,110,0.3); cursor: pointer; text-decoration: none;
+  display: inline-block; transition: all 0.3s;
+}
+.btn-hero-ghost:hover { border-color: var(--gold); color: var(--gold-light); }
+
+.hero-stats {
+  display: flex; gap: 48px; margin-top: 60px;
+  padding-top: 40px;
+  border-top: 1px solid rgba(201,169,110,0.1);
+}
+.hero-stat-num {
+  font-family: 'Playfair Display', serif;
+  font-size: 36px; font-weight: 700; color: var(--gold);
+  line-height: 1;
+}
+.hero-stat-label {
+  font-size: 9px; letter-spacing: 3px; text-transform: uppercase;
+  color: rgba(253,246,240,0.4); margin-top: 6px;
+}
+
+/* Right image side */
+.hero-right {
+  position: relative; overflow: hidden;
+  background: var(--deep-rose);
+}
+
+.hero-right img {
+  width: 100%; height: 100%; object-fit: cover;
+  mix-blend-mode: luminosity;
+  filter: sepia(30%) saturate(1.3);
+  transition: transform 8s ease;
+}
+.hero-right:hover img { transform: scale(1.05); }
+
+.hero-right::before {
+  content: '';
+  position: absolute; inset: 0; z-index: 1;
+  background: linear-gradient(135deg, var(--deep-rose) 0%, rgba(45,15,24,0.4) 40%, rgba(139,45,66,0.2) 100%);
+}
+
+.hero-right-text {
+  position: absolute; z-index: 2;
+  bottom: 60px; right: 40px;
+  text-align: right;
+}
+.hero-scroll-hint {
+  font-size: 9px; letter-spacing: 4px; text-transform: uppercase;
+  color: rgba(253,246,240,0.4);
+  writing-mode: vertical-rl; text-orientation: mixed;
+  display: flex; align-items: center; gap: 12px;
+}
+.hero-scroll-hint::before {
+  content: '';
+  display: block; width: 1px; height: 60px;
+  background: linear-gradient(to bottom, transparent, var(--gold));
+}
+
+/* ── MARQUEE TICKER ── */
+.ticker {
+  background: var(--deep-rose);
+  border-top: 1px solid rgba(201,169,110,0.2);
+  border-bottom: 1px solid rgba(201,169,110,0.2);
+  padding: 16px 0; overflow: hidden;
+  display: flex;
+}
+.ticker-track {
+  display: flex; gap: 0; white-space: nowrap;
+  animation: tickerScroll 25s linear infinite;
+  flex-shrink: 0;
+}
+.ticker-item {
+  display: inline-flex; align-items: center; gap: 20px;
+  padding: 0 30px;
+  font-size: 10px; letter-spacing: 4px; text-transform: uppercase;
+  color: var(--blush-light); font-weight: 300;
+}
+.ticker-gem { color: var(--gold); font-size: 8px; }
+@keyframes tickerScroll {
+  0% { transform: translateX(0); }
+  100% { transform: translateX(-50%); }
+}
+
+/* ── SECTION WRAPPER ── */
+.section-label {
+  display: flex; align-items: center; gap: 16px; margin-bottom: 20px;
+}
+.section-label-line { width: 32px; height: 1px; background: var(--gold); flex-shrink: 0; }
+.section-label-text {
+  font-size: 9px; letter-spacing: 5px; text-transform: uppercase; color: var(--gold);
+}
+.section-title-big {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(42px, 5vw, 72px);
+  font-weight: 400; line-height: 1.05;
+  color: var(--ivory);
+}
+.section-title-big em { font-style: italic; color: var(--gold); }
+
+/* ── EDITORIAL STRIP ── */
+.editorial {
+  background: var(--noir2);
+  padding: 100px 0;
+  overflow: hidden; position: relative;
+}
+.editorial::before {
+  content: 'LUSHARA';
+  position: absolute; top: 50%; left: 50%;
+  transform: translate(-50%, -50%);
+  font-family: 'Playfair Display', serif;
+  font-size: 220px; font-weight: 900; letter-spacing: -10px;
+  color: transparent;
+  -webkit-text-stroke: 1px rgba(201,169,110,0.04);
+  pointer-events: none; white-space: nowrap;
+}
+
+.editorial-inner {
+  max-width: 1400px; margin: 0 auto; padding: 0 80px;
+  display: grid; grid-template-columns: 1fr 1fr; gap: 100px;
+  align-items: center;
+}
+
+.editorial-visual {
+  position: relative;
+  display: grid; grid-template-columns: 1fr 1fr; gap: 12px;
+}
+.ed-img {
+  overflow: hidden; position: relative;
+}
+.ed-img img {
+  width: 100%; height: 100%; object-fit: cover;
+  transition: transform 0.7s ease;
+  filter: sepia(10%) saturate(1.1);
+}
+.ed-img:hover img { transform: scale(1.06); }
+.ed-img:nth-child(1) { aspect-ratio: 3/4; }
+.ed-img:nth-child(2) { aspect-ratio: 3/4; margin-top: 60px; }
+
+.ed-img::after {
+  content: '';
+  position: absolute; inset: 0;
+  background: linear-gradient(to top, rgba(14,6,8,0.5) 0%, transparent 50%);
+}
+
+.editorial-text { padding-right: 20px; }
+.editorial-quote {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(18px, 2vw, 26px); font-style: italic;
+  color: var(--blush); line-height: 1.5; margin: 28px 0 36px;
+  padding-left: 24px;
+  border-left: 2px solid var(--gold);
+}
+.editorial-body {
+  font-size: 15px; line-height: 1.9; font-weight: 300;
+  color: rgba(253,246,240,0.5); margin-bottom: 48px;
+}
+
+/* ── CATEGORIES ── */
+.categories {
+  background: var(--noir); padding: 120px 80px;
+}
+.cat-intro {
+  display: flex; justify-content: space-between; align-items: flex-end;
+  margin-bottom: 64px;
+}
+.cat-see-all {
+  color: var(--gold); font-size: 11px; letter-spacing: 3px; text-transform: uppercase;
+  text-decoration: none; display: flex; align-items: center; gap: 10px;
+  transition: gap 0.3s;
+}
+.cat-see-all:hover { gap: 18px; }
+
+.cat-scroll-container {
+  display: flex; gap: 20px; overflow-x: auto;
+  scrollbar-width: none;
+  padding-bottom: 8px;
+  scroll-snap-type: x mandatory;
+}
+.cat-scroll-container::-webkit-scrollbar { display: none; }
+
+.cat-tile {
+  flex-shrink: 0; width: 280px;
+  scroll-snap-align: start;
+  position: relative; overflow: hidden;
+  cursor: pointer;
+}
+.cat-tile-img {
+  width: 100%; aspect-ratio: 3/4;
+  overflow: hidden; position: relative;
+}
+.cat-tile-img img {
+  width: 100%; height: 100%; object-fit: cover;
+  transition: transform 0.7s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+  filter: sepia(15%) saturate(1.1);
+}
+.cat-tile:hover .cat-tile-img img { transform: scale(1.09); }
+
+.cat-tile-img::before {
+  content: '';
+  position: absolute; inset: 0; z-index: 1;
+  background: linear-gradient(to top, rgba(14,6,8,0.8) 0%, rgba(14,6,8,0.1) 50%, transparent 100%);
+}
+
+.cat-tile-overlay {
+  position: absolute; bottom: 0; left: 0; right: 0; z-index: 2;
+  padding: 28px 24px;
+  display: flex; flex-direction: column;
+}
+.cat-tile-name {
+  font-family: 'Playfair Display', serif;
+  font-size: 26px; font-weight: 400; color: var(--ivory);
+  margin-bottom: 4px;
+}
+.cat-tile-sub { font-size: 9px; letter-spacing: 3px; text-transform: uppercase; color: var(--gold); }
+.cat-tile-btn {
+  position: absolute; top: 20px; right: 20px; z-index: 3;
+  width: 44px; height: 44px;
+  border: 1px solid rgba(201,169,110,0.4);
+  display: flex; align-items: center; justify-content: center;
+  color: var(--gold); font-size: 18px;
+  opacity: 0; transform: scale(0.8);
+  transition: all 0.3s;
+  background: rgba(14,6,8,0.6); backdrop-filter: blur(8px);
+}
+.cat-tile:hover .cat-tile-btn { opacity: 1; transform: scale(1); }
+
+/* ── PRODUCTS ── */
+.products {
+  background: var(--deep-rose);
+  padding: 120px 80px;
+  position: relative;
+}
+.products::before {
+  content: '';
+  position: absolute; top: 0; left: 0; right: 0; height: 1px;
+  background: linear-gradient(90deg, transparent, var(--gold), transparent);
+}
+
+.products-header {
+  display: flex; justify-content: space-between; align-items: flex-end;
+  margin-bottom: 64px;
+}
+
+.filter-bar {
+  display: flex; gap: 4px;
+}
+.filter-btn {
+  background: transparent; border: 1px solid rgba(201,169,110,0.2);
+  color: rgba(253,246,240,0.4); padding: 8px 20px;
+  font-family: 'DM Sans', sans-serif;
+  font-size: 9px; letter-spacing: 2.5px; text-transform: uppercase;
+  cursor: pointer; transition: all 0.2s;
+}
+.filter-btn.active, .filter-btn:hover {
+  background: var(--gold-dark); border-color: var(--gold-dark);
+  color: var(--ivory);
+}
+
+.products-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 20px;
+}
+
+.product-card {
+  background: rgba(14,6,8,0.4);
+  border: 1px solid rgba(201,169,110,0.08);
+  position: relative; cursor: pointer;
+  transition: transform 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94), box-shadow 0.4s, border-color 0.3s;
+  overflow: hidden;
+}
+.product-card:hover {
+  transform: translateY(-10px);
+  box-shadow: 0 30px 60px rgba(0,0,0,0.5), 0 0 0 1px rgba(201,169,110,0.2);
+  border-color: rgba(201,169,110,0.25);
+}
+
+.product-img-wrap {
+  aspect-ratio: 1; overflow: hidden; position: relative;
+  background: rgba(45,15,24,0.5);
+}
+.product-img-wrap img {
+  width: 100%; height: 100%; object-fit: cover;
+  transition: transform 0.6s ease;
+  filter: sepia(10%) saturate(1.1);
+}
+.product-card:hover .product-img-wrap img { transform: scale(1.07); }
+
+.product-overlay {
+  position: absolute; inset: 0;
+  background: linear-gradient(to top, rgba(14,6,8,0.9) 0%, transparent 50%);
+  opacity: 0; transition: opacity 0.4s;
+  display: flex; align-items: flex-end;
+  padding: 20px;
+}
+.product-card:hover .product-overlay { opacity: 1; }
+.product-quick-add {
+  width: 100%; background: var(--gold-dark); color: var(--ivory);
+  border: none; padding: 12px;
+  font-family: 'DM Sans', sans-serif;
+  font-size: 9px; letter-spacing: 3px; text-transform: uppercase;
+  cursor: pointer; transition: background 0.2s;
+}
+.product-quick-add:hover { background: var(--gold); color: var(--noir); }
+
+.product-badge-tag {
+  position: absolute; top: 14px; left: 14px; z-index: 2;
+  background: var(--rose); color: var(--ivory);
+  font-size: 8px; letter-spacing: 2.5px; text-transform: uppercase;
+  padding: 4px 10px;
+}
+.product-badge-tag.new { background: var(--gold-dark); color: var(--noir); }
+
+.product-wish {
+  position: absolute; top: 14px; right: 14px; z-index: 2;
+  width: 32px; height: 32px;
+  background: rgba(14,6,8,0.6); backdrop-filter: blur(8px);
+  border: 1px solid rgba(201,169,110,0.2);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 14px; cursor: pointer; transition: all 0.2s;
+  color: rgba(253,246,240,0.5);
+}
+.product-wish:hover { background: var(--rose); color: var(--ivory); border-color: var(--rose); }
+
+.product-info { padding: 20px 18px 18px; }
+.product-category {
+  font-size: 8px; letter-spacing: 3px; text-transform: uppercase;
+  color: var(--gold); margin-bottom: 8px;
+}
+.product-name {
+  font-family: 'Playfair Display', serif;
+  font-size: 18px; font-weight: 400; color: var(--ivory);
+  line-height: 1.2; margin-bottom: 12px;
+}
+.product-material {
+  font-size: 10px; color: rgba(253,246,240,0.35);
+  letter-spacing: 0.5px; margin-bottom: 14px;
+}
+.product-footer { display: flex; align-items: center; justify-content: space-between; }
+.product-prices { display: flex; align-items: baseline; gap: 8px; }
+.product-price { font-size: 20px; font-weight: 500; color: var(--gold); }
+.product-mrp { font-size: 12px; color: rgba(253,246,240,0.25); text-decoration: line-through; }
+.product-discount { font-size: 9px; color: var(--rose-mid); letter-spacing: 1px; }
+
+/* ── LOOKBOOK ── */
+.lookbook {
+  background: var(--noir); padding: 0;
+  display: grid; grid-template-columns: 1fr 1fr 1fr;
+  min-height: 600px;
+}
+.look-panel {
+  position: relative; overflow: hidden; cursor: pointer;
+  min-height: 500px;
+}
+.look-panel img {
+  width: 100%; height: 100%; object-fit: cover;
+  transition: transform 0.8s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+  filter: sepia(20%) saturate(1.1);
+}
+.look-panel:hover img { transform: scale(1.07); }
+.look-panel::before {
+  content: '';
+  position: absolute; inset: 0; z-index: 1;
+  background: linear-gradient(to top, rgba(14,6,8,0.8) 0%, rgba(14,6,8,0.1) 60%, transparent 100%);
+  transition: background 0.4s;
+}
+.look-panel:hover::before {
+  background: linear-gradient(to top, rgba(139,45,66,0.7) 0%, rgba(14,6,8,0.2) 60%, transparent 100%);
+}
+.look-info {
+  position: absolute; bottom: 0; left: 0; right: 0; z-index: 2;
+  padding: 36px 32px;
+  transform: translateY(20px); opacity: 0.8;
+  transition: all 0.4s;
+}
+.look-panel:hover .look-info { transform: translateY(0); opacity: 1; }
+.look-tag { font-size: 9px; letter-spacing: 4px; text-transform: uppercase; color: var(--gold); margin-bottom: 8px; }
+.look-name {
+  font-family: 'Playfair Display', serif;
+  font-size: 24px; font-weight: 400; color: var(--ivory);
+  margin-bottom: 16px;
+}
+.look-price { font-size: 16px; color: var(--gold-light); font-weight: 300; }
+.look-arrow {
+  display: inline-flex; align-items: center; gap: 8px; margin-top: 16px;
+  font-size: 9px; letter-spacing: 3px; text-transform: uppercase; color: var(--ivory);
+  opacity: 0; transform: translateX(-10px);
+  transition: all 0.4s 0.1s;
+}
+.look-panel:hover .look-arrow { opacity: 1; transform: translateX(0); }
+
+/* ── PROMISE ── */
+.promise {
+  background: var(--noir2);
+  border-top: 1px solid rgba(201,169,110,0.1);
+  border-bottom: 1px solid rgba(201,169,110,0.1);
+  display: grid; grid-template-columns: repeat(4, 1fr);
+}
+.promise-item {
+  padding: 64px 48px;
+  border-right: 1px solid rgba(201,169,110,0.08);
+  text-align: center;
+  position: relative; overflow: hidden;
+  transition: background 0.4s;
+}
+.promise-item:last-child { border-right: none; }
+.promise-item:hover { background: rgba(45,15,24,0.5); }
+.promise-icon {
+  font-size: 28px; color: var(--gold); margin-bottom: 20px;
+  display: block;
+  transition: transform 0.3s;
+}
+.promise-item:hover .promise-icon { transform: scale(1.2); }
+.promise-title {
+  font-family: 'Playfair Display', serif;
+  font-size: 18px; color: var(--ivory); margin-bottom: 10px; font-weight: 400;
+}
+.promise-text {
+  font-size: 12px; line-height: 1.7; color: rgba(253,246,240,0.4); font-weight: 300;
+}
+
+/* ── TESTIMONIALS ── */
+.testimonials {
+  background: linear-gradient(135deg, var(--deep-rose) 0%, var(--noir2) 100%);
+  padding: 120px 80px;
+  position: relative; overflow: hidden;
+}
+.testimonials::before {
+  content: '❝';
+  position: absolute; top: 40px; left: 60px;
+  font-size: 300px; color: rgba(201,169,110,0.04);
+  font-family: Georgia, serif; line-height: 1;
+  pointer-events: none;
+}
+
+.testi-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; margin-top: 64px; }
+.testi-card {
+  background: rgba(14,6,8,0.5);
+  border: 1px solid rgba(201,169,110,0.1);
+  padding: 40px 36px;
+  position: relative; overflow: hidden;
+  transition: border-color 0.3s, transform 0.3s;
+}
+.testi-card:hover { border-color: rgba(201,169,110,0.3); transform: translateY(-6px); }
+.testi-card::after {
+  content: '';
+  position: absolute; bottom: 0; left: 0; right: 0; height: 2px;
+  background: linear-gradient(90deg, transparent, var(--gold), transparent);
+  transform: scaleX(0); transition: transform 0.4s;
+}
+.testi-card:hover::after { transform: scaleX(1); }
+
+.testi-stars { color: var(--gold); font-size: 12px; letter-spacing: 4px; margin-bottom: 20px; }
+.testi-body {
+  font-family: 'Playfair Display', serif;
+  font-size: 17px; font-style: italic; font-weight: 400;
+  line-height: 1.7; color: rgba(253,246,240,0.8); margin-bottom: 28px;
+}
+.testi-author { font-size: 9px; letter-spacing: 3px; text-transform: uppercase; color: var(--gold); }
+.testi-city { font-size: 9px; letter-spacing: 2px; color: rgba(253,246,240,0.3); margin-top: 4px; }
+
+/* ── INSTAGRAM ── */
+.insta { background: var(--noir); padding: 100px 80px; text-align: center; }
+.insta-sub { font-size: 12px; color: rgba(253,246,240,0.3); letter-spacing: 4px; margin-top: 12px; text-transform: uppercase; }
+.insta-handle { color: var(--gold); }
+
+.insta-grid {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  grid-template-rows: auto auto;
+  gap: 8px; margin-top: 56px;
+}
+.insta-cell {
+  position: relative; overflow: hidden; cursor: pointer;
+  background: var(--deep-rose);
+}
+.insta-cell:nth-child(1) { grid-row: span 2; aspect-ratio: auto; }
+.insta-cell img {
+  width: 100%; height: 100%; object-fit: cover; display: block;
+  transition: transform 0.5s ease;
+  filter: sepia(10%) saturate(1.1);
+}
+.insta-cell:hover img { transform: scale(1.08); }
+.insta-cell-overlay {
+  position: absolute; inset: 0;
+  background: rgba(139,45,66,0.7);
+  display: flex; align-items: center; justify-content: center;
+  opacity: 0; transition: opacity 0.3s;
+  flex-direction: column; gap: 8px;
+}
+.insta-cell:hover .insta-cell-overlay { opacity: 1; }
+.insta-cell-icon { font-size: 28px; color: white; }
+.insta-cell-count { font-size: 10px; letter-spacing: 2px; color: rgba(255,255,255,0.7); }
+
+/* ── NEWSLETTER ── */
+.newsletter {
+  background: linear-gradient(135deg, var(--rose) 0%, var(--deep-rose) 60%, var(--noir) 100%);
+  padding: 100px 80px; text-align: center;
+  position: relative; overflow: hidden;
+}
+.newsletter::before {
+  content: '';
+  position: absolute; top: -200px; left: 50%; transform: translateX(-50%);
+  width: 600px; height: 600px;
+  border: 1px solid rgba(201,169,110,0.08);
+  border-radius: 50%;
+}
+.newsletter-title {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(36px, 4vw, 60px); font-weight: 400;
+  color: var(--ivory); line-height: 1.1; margin: 20px 0 16px;
+}
+.newsletter-title em { font-style: italic; color: var(--gold); }
+.newsletter-sub { font-size: 14px; color: rgba(253,246,240,0.5); font-weight: 300; margin-bottom: 48px; }
+.newsletter-form { display: flex; gap: 0; max-width: 480px; margin: 0 auto; }
+.newsletter-input {
+  flex: 1;
+  background: rgba(253,246,240,0.06); border: 1px solid rgba(201,169,110,0.2);
+  border-right: none;
+  color: var(--ivory); padding: 16px 24px;
+  font-family: 'DM Sans', sans-serif; font-size: 13px; font-weight: 300;
+  outline: none; letter-spacing: 0.5px;
+}
+.newsletter-input::placeholder { color: rgba(253,246,240,0.25); }
+.newsletter-input:focus { border-color: var(--gold); }
+.newsletter-btn {
+  background: linear-gradient(135deg, var(--gold-dark), var(--gold));
+  color: var(--noir); border: none; padding: 16px 32px;
+  font-family: 'DM Sans', sans-serif;
+  font-size: 9px; letter-spacing: 3px; text-transform: uppercase; font-weight: 500;
+  cursor: pointer; transition: all 0.3s;
+  white-space: nowrap;
+}
+.newsletter-btn:hover { background: linear-gradient(135deg, var(--gold), var(--gold-bright)); }
+
+/* ── FOOTER ── */
+footer {
+  background: #060304;
+  border-top: 1px solid rgba(201,169,110,0.1);
+  padding: 80px 80px 40px;
+}
+.footer-top { display: grid; grid-template-columns: 2.2fr 1fr 1fr 1fr; gap: 60px; margin-bottom: 60px; }
+.footer-logo {
+  font-family: 'Playfair Display', serif;
+  font-size: 34px; font-weight: 700; letter-spacing: 8px; text-transform: uppercase;
+  background: linear-gradient(135deg, var(--ivory) 0%, var(--gold-light) 100%);
+  -webkit-background-clip: text; background-clip: text;
+  -webkit-text-fill-color: transparent; margin-bottom: 20px;
+  display: block;
+}
+.footer-desc { font-size: 13px; line-height: 1.8; color: rgba(253,246,240,0.3); font-weight: 300; margin-bottom: 32px; }
+.footer-socials { display: flex; gap: 10px; }
+.fsocial {
+  width: 38px; height: 38px;
+  border: 1px solid rgba(201,169,110,0.15);
+  display: flex; align-items: center; justify-content: center;
+  color: rgba(253,246,240,0.3); font-size: 13px; cursor: pointer;
+  transition: all 0.2s;
+}
+.fsocial:hover { border-color: var(--gold); color: var(--gold); }
+
+.footer-col h4 {
+  font-size: 9px; letter-spacing: 4px; text-transform: uppercase;
+  color: var(--gold); margin-bottom: 28px; font-weight: 400;
+}
+.footer-col ul { list-style: none; }
+.footer-col ul li { margin-bottom: 14px; }
+.footer-col ul li a {
+  color: rgba(253,246,240,0.3); text-decoration: none; font-size: 13px; font-weight: 300;
+  transition: color 0.2s; letter-spacing: 0.5px;
+}
+.footer-col ul li a:hover { color: var(--blush-light); }
+
+.footer-bottom {
+  padding-top: 40px; border-top: 1px solid rgba(201,169,110,0.08);
+  display: flex; justify-content: space-between; align-items: center;
+}
+.footer-copy { font-size: 11px; color: rgba(253,246,240,0.2); letter-spacing: 1px; }
+
+/* ── ADMIN ── */
+.admin-fab {
+  position: fixed; bottom: 40px; right: 40px; z-index: 500;
+  background: linear-gradient(135deg, var(--rose), var(--rose-mid));
+  color: white; border: none;
+  width: 56px; height: 56px; border-radius: 50%;
+  font-size: 22px; cursor: pointer;
+  box-shadow: 0 8px 32px rgba(139,45,66,0.5);
+  transition: all 0.3s; display: flex; align-items: center; justify-content: center;
+}
+.admin-fab:hover { transform: scale(1.1) rotate(45deg); box-shadow: 0 12px 40px rgba(139,45,66,0.7); }
+
+.admin-overlay {
+  position: fixed; inset: 0; z-index: 2000;
+  background: rgba(6,3,4,0.85); backdrop-filter: blur(16px);
+  display: none; align-items: center; justify-content: center;
+}
+.admin-overlay.open { display: flex; }
+
+.admin-box {
+  background: var(--noir2); border: 1px solid rgba(201,169,110,0.15);
+  width: 92vw; max-width: 920px; max-height: 90vh; overflow-y: auto;
+}
+.admin-top {
+  background: rgba(45,15,24,0.8);
+  border-bottom: 1px solid rgba(201,169,110,0.1);
+  padding: 28px 40px;
+  display: flex; justify-content: space-between; align-items: center;
+  position: sticky; top: 0; z-index: 10;
+  backdrop-filter: blur(12px);
+}
+.admin-top h2 {
+  font-family: 'Playfair Display', serif;
+  font-size: 26px; font-weight: 400; color: var(--gold-light); letter-spacing: 3px;
+}
+.admin-x {
+  background: none; border: 1px solid rgba(201,169,110,0.2); color: var(--gold-light);
+  width: 36px; height: 36px; cursor: pointer; font-size: 16px;
+  transition: all 0.2s; display: flex; align-items: center; justify-content: center;
+}
+.admin-x:hover { background: var(--rose); border-color: var(--rose); }
+
+.admin-tabs { display: flex; border-bottom: 1px solid rgba(201,169,110,0.1); }
+.atab {
+  padding: 16px 36px; background: none;
+  border: none; border-bottom: 2px solid transparent; margin-bottom: -1px;
+  font-family: 'DM Sans', sans-serif;
+  font-size: 9px; letter-spacing: 3px; text-transform: uppercase;
+  color: rgba(253,246,240,0.3); cursor: pointer; transition: all 0.2s;
+}
+.atab.active { color: var(--gold); border-bottom-color: var(--gold); }
+
+.admin-content { padding: 40px; }
+.tcontent { display: none; }
+.tcontent.active { display: block; }
+
+.fg { display: flex; flex-direction: column; gap: 8px; margin-bottom: 20px; }
+.fg label {
+  font-size: 8px; letter-spacing: 4px; text-transform: uppercase; color: var(--gold);
+}
+.fg input, .fg select, .fg textarea {
+  background: rgba(253,246,240,0.04); border: 1px solid rgba(201,169,110,0.15);
+  color: var(--ivory); padding: 12px 16px;
+  font-family: 'DM Sans', sans-serif; font-size: 13px; font-weight: 300;
+  outline: none; transition: border-color 0.2s;
+}
+.fg input:focus, .fg select:focus, .fg textarea:focus { border-color: var(--gold); }
+.fg select option { background: var(--noir2); }
+.fg textarea { resize: vertical; min-height: 90px; }
+
+.form-2col { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+.form-full { grid-column: 1/-1; }
+
+.img-drop {
+  border: 2px dashed rgba(201,169,110,0.2);
+  padding: 48px; text-align: center; position: relative;
+  cursor: pointer; transition: border-color 0.3s;
+  background: rgba(253,246,240,0.02);
+}
+.img-drop:hover { border-color: var(--gold); }
+.img-drop input { position: absolute; inset: 0; opacity: 0; cursor: pointer; }
+.img-drop-icon { font-size: 32px; color: var(--gold); margin-bottom: 12px; }
+.img-drop p { font-size: 12px; color: rgba(253,246,240,0.3); letter-spacing: 1px; }
+.img-thumbs { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 16px; }
+.img-thumb { width: 72px; height: 72px; object-fit: cover; border: 1px solid rgba(201,169,110,0.2); }
+
+.submit-btn {
+  width: 100%; background: linear-gradient(135deg, var(--rose), var(--rose-mid));
+  color: white; border: none; padding: 18px;
+  font-family: 'DM Sans', sans-serif;
+  font-size: 10px; letter-spacing: 4px; text-transform: uppercase;
+  cursor: pointer; margin-top: 28px;
+  transition: all 0.3s;
+  box-shadow: 0 4px 20px rgba(139,45,66,0.3);
+}
+.submit-btn:hover { background: linear-gradient(135deg, var(--rose-mid), var(--blush)); box-shadow: 0 8px 32px rgba(139,45,66,0.5); }
+
+.success-flash {
+  background: rgba(201,169,110,0.1); border: 1px solid rgba(201,169,110,0.3);
+  color: var(--gold-light); padding: 14px 20px;
+  font-size: 12px; letter-spacing: 2px; margin-bottom: 24px;
+  display: none; text-align: center;
+}
+
+.plist { display: flex; flex-direction: column; gap: 12px; }
+.plist-item {
+  display: flex; gap: 16px; align-items: center;
+  background: rgba(253,246,240,0.03); border: 1px solid rgba(201,169,110,0.08);
+  padding: 16px;
+  transition: border-color 0.2s;
+}
+.plist-item:hover { border-color: rgba(201,169,110,0.2); }
+.plist-thumb { width: 60px; height: 60px; object-fit: cover; flex-shrink: 0; background: var(--deep-rose); }
+.plist-info { flex: 1; }
+.plist-name {
+  font-family: 'Playfair Display', serif;
+  font-size: 16px; color: var(--ivory);
+}
+.plist-meta { font-size: 10px; color: var(--gold); margin-top: 4px; letter-spacing: 1px; }
+.plist-del {
+  background: rgba(139,45,66,0.2); border: 1px solid rgba(139,45,66,0.3);
+  color: var(--rose-mid); padding: 6px 14px;
+  font-size: 9px; letter-spacing: 2px; text-transform: uppercase;
+  cursor: pointer; transition: all 0.2s;
+}
+.plist-del:hover { background: var(--rose); border-color: var(--rose); color: white; }
+
+/* ── REVEAL ANIMATIONS ── */
+.reveal { opacity: 0; transform: translateY(40px); transition: opacity 0.9s ease, transform 0.9s ease; }
+.reveal.visible { opacity: 1; transform: translateY(0); }
+.reveal-delay-1 { transition-delay: 0.1s; }
+.reveal-delay-2 { transition-delay: 0.2s; }
+.reveal-delay-3 { transition-delay: 0.3s; }
+.reveal-delay-4 { transition-delay: 0.4s; }
+
+/* ── RESPONSIVE ── */
+@media (max-width: 1024px) {
+  .hero { grid-template-columns: 1fr; }
+  .hero-right { display: none; }
+  .hero-left { padding: 160px 40px 80px; }
+  nav { display: none; }
+  .categories, .products, .testimonials, .insta, .newsletter, footer { padding: 60px 24px; }
+  .products-grid { grid-template-columns: repeat(2, 1fr); }
+  .testi-grid { grid-template-columns: 1fr; }
+  .promise { grid-template-columns: 1fr 1fr; }
+  .lookbook { grid-template-columns: 1fr; }
+  .editorial-inner { grid-template-columns: 1fr; gap: 48px; }
+  .footer-top { grid-template-columns: 1fr 1fr; gap: 32px; }
+  .insta-grid { grid-template-columns: repeat(3, 1fr); }
+  .insta-cell:nth-child(1) { grid-row: auto; }
+}
+</style>
+</head>
+<body>
+
+<!-- CURSOR -->
+<div class="cursor-dot" id="cursorDot"></div>
+<div class="cursor-ring" id="cursorRing"></div>
+
+<!-- ANNOUNCEMENT -->
+<div class="announcement">✦ Shop our best-sellers &amp; receive a luxury gift — free on every order above ₹999 ✦</div>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-inner">
+    <ul class="nav-links">
+      <li><a href="#categories">Collections</a></li>
+      <li><a href="#products">New Arrivals</a></li>
+      <li><a href="#lookbook">Lookbook</a></li>
+      <li><a href="#testimonials">Stories</a></li>
+    </ul>
+    <a class="logo" href="#">LUSHARA</a>
+    <div class="nav-right">
+      <a href="#">♡ Wishlist</a>
+      <a href="#">Bag (0)</a>
+      <a href="#" class="nav-cta" onclick="openAdmin(); return false;">Add Products</a>
+    </div>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-left">
+    <div class="hero-ring"></div>
+    <div class="hero-eyebrow">
+      <div class="hero-line"></div>
+      <div class="hero-tag">Anti-Tarnish Demi-Fine Jewelry</div>
+    </div>
+    <h1 class="hero-title">
+      <span class="solid-line">Born to</span>
+      <span class="italic-line">Shimmer,</span>
+      <span class="solid-line">Made to</span>
+      <span class="italic-line">Last.</span>
+    </h1>
+    <p class="hero-desc">Luxury jewelry for the woman who moves fast, dreams bigger, and refuses to dim her shine. Anti-tarnish. Skin-safe. Endlessly elegant.</p>
+    <div class="hero-actions">
+      <a href="#products" class="btn-hero-primary"><span>Explore the Collection</span></a>
+      <a href="#editorial" class="btn-hero-ghost">Our World</a>
+    </div>
+    <div class="hero-stats">
+      <div>
+        <div class="hero-stat-num">10K+</div>
+        <div class="hero-stat-label">Happy Customers</div>
+      </div>
+      <div>
+        <div class="hero-stat-num">100%</div>
+        <div class="hero-stat-label">Anti-Tarnish</div>
+      </div>
+      <div>
+        <div class="hero-stat-num">4.9★</div>
+        <div class="hero-stat-label">Avg. Rating</div>
+      </div>
+    </div>
+  </div>
+  <div class="hero-right">
+    <img src="https://images.unsplash.com/photo-1602173574767-37ac01994b2a?w=1200&q=90" alt="Lushara Jewelry">
+    <div class="hero-right-text">
+      <div class="hero-scroll-hint">Scroll to discover</div>
+    </div>
+  </div>
+</section>
+
+<!-- TICKER -->
+<div class="ticker">
+  <div class="ticker-track" id="ticker">
+    <span class="ticker-item"><span class="ticker-gem">✦</span>Anti-Tarnish Certified</span>
+    <span class="ticker-item"><span class="ticker-gem">✦</span>18K Gold Plated Pieces</span>
+    <span class="ticker-item"><span class="ticker-gem">✦</span>Skin-Safe Materials</span>
+    <span class="ticker-item"><span class="ticker-gem">✦</span>Free Gift on ₹999+</span>
+    <span class="ticker-item"><span class="ticker-gem">✦</span>10,000+ Happy Customers</span>
+    <span class="ticker-item"><span class="ticker-gem">✦</span>Handcrafted Demi-Fine Jewelry</span>
+    <span class="ticker-item"><span class="ticker-gem">✦</span>Made for Indian Women</span>
+    <span class="ticker-item"><span class="ticker-gem">✦</span>Anti-Tarnish Certified</span>
+    <span class="ticker-item"><span class="ticker-gem">✦</span>18K Gold Plated Pieces</span>
+    <span class="ticker-item"><span class="ticker-gem">✦</span>Skin-Safe Materials</span>
+    <span class="ticker-item"><span class="ticker-gem">✦</span>Free Gift on ₹999+</span>
+    <span class="ticker-item"><span class="ticker-gem">✦</span>10,000+ Happy Customers</span>
+    <span class="ticker-item"><span class="ticker-gem">✦</span>Handcrafted Demi-Fine Jewelry</span>
+    <span class="ticker-item"><span class="ticker-gem">✦</span>Made for Indian Women</span>
+  </div>
+</div>
+
+<!-- EDITORIAL / BRAND STORY -->
+<section class="editorial" id="editorial">
+  <div class="editorial-inner">
+    <div class="editorial-visual reveal">
+      <div class="ed-img">
+        <img src="https://images.unsplash.com/photo-1630019852942-f89202989a59?w=600&q=80" alt="Lushara Story">
+      </div>
+      <div class="ed-img">
+        <img src="https://images.unsplash.com/photo-1596944924616-7b38e7cfac36?w=600&q=80" alt="Lushara Woman">
+      </div>
+    </div>
+    <div class="editorial-text reveal reveal-delay-2">
+      <div class="section-label">
+        <div class="section-label-line"></div>
+        <div class="section-label-text">Our Philosophy</div>
+      </div>
+      <h2 class="section-title-big">For Every Woman Who <em>Leads</em> With Grace</h2>
+      <div class="editorial-quote">"Lúshará was born for the 9-to-5 girlies chasing dreams in heels or flats."</div>
+      <p class="editorial-body">We create jewelry that doesn't just look beautiful — it endures. Every piece is engineered to stay tarnish-free, skin-safe, and stunning through every meeting, every date, every moment you own.</p>
+      <a href="#story" class="btn-hero-ghost">Read Our Full Story →</a>
+    </div>
+  </div>
+</section>
+
+<!-- CATEGORIES -->
+<section class="categories" id="categories">
+  <div class="cat-intro reveal">
+    <div>
+      <div class="section-label"><div class="section-label-line"></div><div class="section-label-text">Collections</div></div>
+      <h2 class="section-title-big">Shop by <em>Category</em></h2>
+    </div>
+    <a href="#" class="cat-see-all">View All Collections →</a>
+  </div>
+  <div class="cat-scroll-container reveal">
+    <div class="cat-tile">
+      <div class="cat-tile-img">
+        <img src="https://images.unsplash.com/photo-1515562141207-7a88fb7ce338?w=600&q=80" alt="Necklaces">
+        <div class="cat-tile-overlay">
+          <div class="cat-tile-name">Necklaces</div>
+          <div class="cat-tile-sub">Shop Now</div>
+        </div>
+        <div class="cat-tile-btn">→</div>
+      </div>
+    </div>
+    <div class="cat-tile">
+      <div class="cat-tile-img">
+        <img src="https://images.unsplash.com/photo-1535632066927-ab7c9ab60908?w=600&q=80" alt="Rings">
+        <div class="cat-tile-overlay">
+          <div class="cat-tile-name">Rings</div>
+          <div class="cat-tile-sub">Shop Now</div>
+        </div>
+        <div class="cat-tile-btn">→</div>
+      </div>
+    </div>
+    <div class="cat-tile">
+      <div class="cat-tile-img">
+        <img src="https://images.unsplash.com/photo-1611591437281-460bfbe1220a?w=600&q=80" alt="Earrings">
+        <div class="cat-tile-overlay">
+          <div class="cat-tile-name">Earrings</div>
+          <div class="cat-tile-sub">Shop Now</div>
+        </div>
+        <div class="cat-tile-btn">→</div>
+      </div>
+    </div>
+    <div class="cat-tile">
+      <div class="cat-tile-img">
+        <img src="https://images.unsplash.com/photo-1573408301185-9519f94816f3?w=600&q=80" alt="Bracelets">
+        <div class="cat-tile-overlay">
+          <div class="cat-tile-name">Bracelets</div>
+          <div class="cat-tile-sub">Shop Now</div>
+        </div>
+        <div class="cat-tile-btn">→</div>
+      </div>
+    </div>
+    <div class="cat-tile">
+      <div class="cat-tile-img">
+        <img src="https://images.unsplash.com/photo-1602173574767-37ac01994b2a?w=600&q=80" alt="Sets">
+        <div class="cat-tile-overlay">
+          <div class="cat-tile-name">Jewelry Sets</div>
+          <div class="cat-tile-sub">Shop Now</div>
+        </div>
+        <div class="cat-tile-btn">→</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PRODUCTS -->
+<section class="products" id="products">
+  <div class="products-header reveal">
+    <div>
+      <div class="section-label"><div class="section-label-line"></div><div class="section-label-text">New Arrivals</div></div>
+      <h2 class="section-title-big">Featured <em>Pieces</em></h2>
+    </div>
+    <div class="filter-bar">
+      <button class="filter-btn active" onclick="filterProducts('all', this)">All</button>
+      <button class="filter-btn" onclick="filterProducts('Necklaces', this)">Necklaces</button>
+      <button class="filter-btn" onclick="filterProducts('Rings', this)">Rings</button>
+      <button class="filter-btn" onclick="filterProducts('Earrings', this)">Earrings</button>
+      <button class="filter-btn" onclick="filterProducts('Bracelets', this)">Bracelets</button>
+    </div>
+  </div>
+  <div class="products-grid reveal" id="productsGrid"></div>
+  <div style="text-align:center;margin-top:56px;">
+    <a href="#" class="btn-hero-ghost">View All Pieces →</a>
+  </div>
+</section>
+
+<!-- LOOKBOOK -->
+<section class="lookbook" id="lookbook">
+  <div class="look-panel">
+    <img src="https://images.unsplash.com/photo-1596944924616-7b38e7cfac36?w=800&q=80" alt="Office Glam">
+    <div class="look-info">
+      <div class="look-tag">The Look</div>
+      <div class="look-name">Office Glam Edit</div>
+      <div class="look-price">From ₹799</div>
+      <div class="look-arrow">Shop This Look →</div>
+    </div>
+  </div>
+  <div class="look-panel">
+    <img src="https://images.unsplash.com/photo-1630019852942-f89202989a59?w=800&q=80" alt="Date Night">
+    <div class="look-info">
+      <div class="look-tag">The Look</div>
+      <div class="look-name">Date Night Gold</div>
+      <div class="look-price">From ₹1,099</div>
+      <div class="look-arrow">Shop This Look →</div>
+    </div>
+  </div>
+  <div class="look-panel">
+    <img src="https://images.unsplash.com/photo-1602173574767-37ac01994b2a?w=800&q=80" alt="Festive">
+    <div class="look-info">
+      <div class="look-tag">The Look</div>
+      <div class="look-name">Festive Stack</div>
+      <div class="look-price">From ₹1,499</div>
+      <div class="look-arrow">Shop This Look →</div>
+    </div>
+  </div>
+</section>
+
+<!-- PROMISE -->
+<div class="promise reveal">
+  <div class="promise-item">
+    <span class="promise-icon">◈</span>
+    <div class="promise-title">Anti-Tarnish Certified</div>
+    <div class="promise-text">Treated pieces that resist tarnish and maintain their brilliance for years of everyday wear.</div>
+  </div>
+  <div class="promise-item">
+    <span class="promise-icon">♡</span>
+    <div class="promise-title">Skin-Safe Always</div>
+    <div class="promise-text">Hypoallergenic materials crafted for sensitive skin. Wear all day, every single day.</div>
+  </div>
+  <div class="promise-item">
+    <span class="promise-icon">✦</span>
+    <div class="promise-title">Free Luxury Gift</div>
+    <div class="promise-text">Every order above ₹999 includes a handpicked surprise gift — because you deserve more.</div>
+  </div>
+  <div class="promise-item">
+    <span class="promise-icon">⊕</span>
+    <div class="promise-title">Easy 7-Day Returns</div>
+    <div class="promise-text">Not in love with your piece? Return within 7 days. No questions, no hassle.</div>
+  </div>
+</div>
+
+<!-- TESTIMONIALS -->
+<section class="testimonials" id="testimonials">
+  <div class="section-label reveal"><div class="section-label-line"></div><div class="section-label-text">Love Notes</div></div>
+  <h2 class="section-title-big reveal">What Our <em>Girls</em> Say</h2>
+  <div class="testi-grid" id="testiGrid">
+    <div class="testi-card reveal">
+      <div class="testi-stars">★★★★★</div>
+      <div class="testi-body">"The chain hasn't tarnished even after months of daily wear. Feels so premium — I get compliments every single day!"</div>
+      <div class="testi-author">Priya S.</div>
+      <div class="testi-city">New Delhi</div>
+    </div>
+    <div class="testi-card reveal reveal-delay-1">
+      <div class="testi-stars">★★★★★</div>
+      <div class="testi-body">"I ordered the layered necklace set and the packaging alone made me feel like royalty. The jewelry is absolutely stunning."</div>
+      <div class="testi-author">Ritika M.</div>
+      <div class="testi-city">Mumbai</div>
+    </div>
+    <div class="testi-card reveal reveal-delay-2">
+      <div class="testi-stars">★★★★★</div>
+      <div class="testi-body">"Three months of daily office wear and my earrings still look brand new. Lushara is the only jewelry brand I trust now."</div>
+      <div class="testi-author">Ananya K.</div>
+      <div class="testi-city">Bengaluru</div>
+    </div>
+  </div>
+</section>
+
+<!-- INSTAGRAM -->
+<section class="insta">
+  <div class="section-label" style="justify-content:center;"><div class="section-label-line"></div><div class="section-label-text">Instagram</div><div class="section-label-line"></div></div>
+  <h2 class="section-title-big reveal" style="margin-top:12px;">As Seen on <em>@lusharajewels</em></h2>
+  <p class="insta-sub reveal">Tag us to be featured · <span class="insta-handle">@lusharajewels</span></p>
+  <div class="insta-grid reveal">
+    <div class="insta-cell" style="grid-row:span 2;">
+      <img src="https://images.unsplash.com/photo-1602173574767-37ac01994b2a?w=500&q=80" alt="" style="height:100%;">
+      <div class="insta-cell-overlay"><div class="insta-cell-icon">♡</div><div class="insta-cell-count">2.4K</div></div>
+    </div>
+    <div class="insta-cell"><img src="https://images.unsplash.com/photo-1515562141207-7a88fb7ce338?w=400&q=80" alt=""><div class="insta-cell-overlay"><div class="insta-cell-icon">♡</div><div class="insta-cell-count">1.8K</div></div></div>
+    <div class="insta-cell"><img src="https://images.unsplash.com/photo-1535632066927-ab7c9ab60908?w=400&q=80" alt=""><div class="insta-cell-overlay"><div class="insta-cell-icon">♡</div><div class="insta-cell-count">3.1K</div></div></div>
+    <div class="insta-cell"><img src="https://images.unsplash.com/photo-1573408301185-9519f94816f3?w=400&q=80" alt=""><div class="insta-cell-overlay"><div class="insta-cell-icon">♡</div><div class="insta-cell-count">987</div></div></div>
+    <div class="insta-cell"><img src="https://images.unsplash.com/photo-1611591437281-460bfbe1220a?w=400&q=80" alt=""><div class="insta-cell-overlay"><div class="insta-cell-icon">♡</div><div class="insta-cell-count">2.2K</div></div></div>
+    <div class="insta-cell"><img src="https://images.unsplash.com/photo-1630019852942-f89202989a59?w=400&q=80" alt=""><div class="insta-cell-overlay"><div class="insta-cell-icon">♡</div><div class="insta-cell-count">1.5K</div></div></div>
+    <div class="insta-cell"><img src="https://images.unsplash.com/photo-1596944924616-7b38e7cfac36?w=400&q=80" alt=""><div class="insta-cell-overlay"><div class="insta-cell-icon">♡</div><div class="insta-cell-count">4.3K</div></div></div>
+    <div class="insta-cell"><img src="https://images.unsplash.com/photo-1602173574767-37ac01994b2a?w=400&q=80&sat=-20" alt=""><div class="insta-cell-overlay"><div class="insta-cell-icon">♡</div><div class="insta-cell-count">892</div></div></div>
+    <div class="insta-cell"><img src="https://images.unsplash.com/photo-1515562141207-7a88fb7ce338?w=400&q=80&sat=-10" alt=""><div class="insta-cell-overlay"><div class="insta-cell-icon">♡</div><div class="insta-cell-count">1.1K</div></div></div>
+  </div>
+</section>
+
+<!-- NEWSLETTER -->
+<section class="newsletter">
+  <div class="section-label" style="justify-content:center;"><div class="section-label-line"></div><div class="section-label-text">Join the Inner Circle</div><div class="section-label-line"></div></div>
+  <h2 class="newsletter-title">Get <em>First Access</em> to<br>New Collections</h2>
+  <p class="newsletter-sub">New drops, exclusive offers, and styling tips — delivered to your inbox first.</p>
+  <div class="newsletter-form">
+    <input type="email" class="newsletter-input" placeholder="Your email address">
+    <button class="newsletter-btn">Subscribe ✦</button>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-top">
+    <div>
+      <span class="footer-logo">Lushara</span>
+      <p class="footer-desc">Anti-tarnish demi-fine jewelry born for women who lead with grace and shine through the grind. Crafted with love, precision, and purpose.</p>
+      <div class="footer-socials">
+        <div class="fsocial">ig</div>
+        <div class="fsocial">in</div>
+        <div class="fsocial">yt</div>
+        <div class="fsocial">✦</div>
+      </div>
+    </div>
+    <div class="footer-col"><h4>Shop</h4><ul><li><a href="#">Necklaces</a></li><li><a href="#">Rings</a></li><li><a href="#">Earrings</a></li><li><a href="#">Bracelets</a></li><li><a href="#">Jewelry Sets</a></li><li><a href="#">New Arrivals</a></li></ul></div>
+    <div class="footer-col"><h4>Help</h4><ul><li><a href="#">Shipping Policy</a></li><li><a href="#">Returns & Exchanges</a></li><li><a href="#">Track Your Order</a></li><li><a href="#">Size Guide</a></li><li><a href="#">Jewelry Care</a></li></ul></div>
+    <div class="footer-col"><h4>Lushara</h4><ul><li><a href="#">Our Story</a></li><li><a href="#">Certifications</a></li><li><a href="#">Press & Media</a></li><li><a href="#">Contact Us</a></li><li><a href="#">Privacy Policy</a></li></ul></div>
+  </div>
+  <div class="footer-bottom">
+    <div class="footer-copy">© 2025 Lushara Jewels. All rights reserved.</div>
+    <div class="footer-copy">Made with ♡ for every woman who shines</div>
+  </div>
+</footer>
+
+<!-- ADMIN FAB -->
+<button class="admin-fab" onclick="openAdmin()" title="Add Product">+</button>
+
+<!-- ADMIN OVERLAY -->
+<div class="admin-overlay" id="adminOverlay" onclick="outsideClose(event)">
+  <div class="admin-box">
+    <div class="admin-top">
+      <h2>Product Manager ✦</h2>
+      <button class="admin-x" onclick="closeAdmin()">✕</button>
+    </div>
+    <div class="admin-tabs">
+      <button class="atab active" onclick="switchAtab('add', this)">Add New Product</button>
+      <button class="atab" onclick="switchAtab('manage', this)">Manage Products</button>
+    </div>
+    <div class="admin-content">
+
+      <!-- ADD -->
+      <div class="tcontent active" id="tc-add">
+        <div class="success-flash" id="successFlash">✦ Product saved and published to homepage!</div>
+        <div class="form-2col">
+          <div class="fg"><label>Product Name</label><input id="pName" type="text" placeholder="e.g. Gold Dainty Chain Set"></div>
+          <div class="fg"><label>Category</label>
+            <select id="pCat">
+              <option value="">— Select —</option>
+              <option>Necklaces</option><option>Rings</option>
+              <option>Earrings</option><option>Bracelets</option>
+              <option>Pendants</option><option>Sets</option>
+            </select>
+          </div>
+          <div class="fg"><label>Sale Price (₹)</label><input id="pPrice" type="number" placeholder="e.g. 1299"></div>
+          <div class="fg"><label>MRP / Original Price (₹)</label><input id="pMrp" type="number" placeholder="e.g. 1999"></div>
+          <div class="fg"><label>Material / Finish</label><input id="pMat" type="text" placeholder="18K Gold Plated, Anti-Tarnish"></div>
+          <div class="fg"><label>Badge</label>
+            <select id="pBadge"><option value="">None</option><option value="new">New</option><option value="sale">Sale</option></select>
+          </div>
+          <div class="fg form-full"><label>Description</label><textarea id="pDesc" placeholder="Describe this piece — materials, style, occasion, care..."></textarea></div>
+          <div class="fg form-full">
+            <label>Product Images</label>
+            <div class="img-drop" id="dropZone">
+              <input type="file" id="pImgs" multiple accept="image/*" onchange="previewImgs(this)">
+              <div class="img-drop-icon">✦</div>
+              <p>Click or drop images here to upload</p>
+            </div>
+            <div class="img-thumbs" id="imgThumbsRow"></div>
+          </div>
+          <div class="fg"><label>Stock Status</label>
+            <select id="pStock"><option>In Stock</option><option>Low Stock</option><option>Out of Stock</option></select>
+          </div>
+          <div class="fg"><label>Show on Homepage?</label>
+            <select id="pFeat"><option value="yes">Yes — Feature on Homepage</option><option value="no">No — Keep Hidden</option></select>
+          </div>
+        </div>
+        <button class="submit-btn" onclick="saveProduct()">Save & Publish Product ✦</button>
+      </div>
+
+      <!-- MANAGE -->
+      <div class="tcontent" id="tc-manage">
+        <div class="plist" id="pListEl"></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+/* ── CURSOR ── */
+const dot = document.getElementById('cursorDot');
+const ring = document.getElementById('cursorRing');
+let mx = 0, my = 0, rx = 0, ry = 0;
+document.addEventListener('mousemove', e => { mx = e.clientX; my = e.clientY; dot.style.left = mx+'px'; dot.style.top = my+'px'; });
+(function animRing() {
+  rx += (mx - rx) * 0.12; ry += (my - ry) *.12;
+  ring.style.left = rx+'px'; ring.style.top = ry+'px';
+  requestAnimationFrame(animRing);
+})();
+document.querySelectorAll('a, button, .cat-tile, .product-card, .look-panel, .insta-cell').forEach(el => {
+  el.addEventListener('mouseenter', () => ring.classList.add('expand'));
+  el.addEventListener('mouseleave', () => ring.classList.remove('expand'));
+});
+
+/* ── SCROLL REVEAL ── */
+const observer = new IntersectionObserver(entries => {
+  entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
+}, { threshold: 0.1, rootMargin: '0px 0px -60px 0px' });
+document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+/* ── PRODUCTS DATA ── */
+let products = [];
+try { products = JSON.parse(localStorage.getItem('lusharaV2') || '[]'); } catch(e) {}
+
+if (!products.length) {
+  products = [
+    { id: 1, name: "Celestial Layered Chain", cat: "Necklaces", price: 1299, mrp: 1999, mat: "18K Gold Plated, Anti-Tarnish", badge: "new", desc: "Three-strand layered chain set that effortlessly transitions from desk to dinner.", img: "https://images.unsplash.com/photo-1515562141207-7a88fb7ce338?w=600&q=80", stock: "In Stock", feat: "yes" },
+    { id: 2, name: "Solitaire Stacking Ring", cat: "Rings", price: 899, mrp: 1299, mat: "Sterling Silver with Gold Finish", badge: "sale", desc: "Dainty yet bold. A minimal statement piece made to stack.", img: "https://images.unsplash.com/photo-1535632066927-ab7c9ab60908?w=600&q=80", stock: "In Stock", feat: "yes" },
+    { id: 3, name: "Baroque Pearl Drops", cat: "Earrings", price: 799, mrp: 1199, mat: "Gold Plated, Freshwater Pearl", badge: "", desc: "Timeless pearl drops with a modern baroque silhouette.", img: "https://images.unsplash.com/photo-1611591437281-460bfbe1220a?w=600&q=80", stock: "In Stock", feat: "yes" },
+    { id: 4, name: "Twisted Gold Bangle", cat: "Bracelets", price: 1099, mrp: 1699, mat: "18K Gold Plated, Anti-Tarnish", badge: "new", desc: "A contemporary twist on the classic bangle silhouette.", img: "https://images.unsplash.com/photo-1573408301185-9519f94816f3?w=600&q=80", stock: "Low Stock", feat: "yes" },
+  ];
+  localStorage.setItem('lusharaV2', JSON.stringify(products));
+}
+
+let imgData = {};
+let activeFilter = 'all';
+
+function saveLocal() {
+  try { localStorage.setItem('lusharaV2', JSON.stringify(products)); } catch(e){}
+}
+
+function renderProducts(filter) {
+  const grid = document.getElementById('productsGrid');
+  let list = filter && filter !== 'all' ? products.filter(p => p.cat === filter) : products.filter(p => p.feat === 'yes');
+  if (!list.length) {
+    grid.innerHTML = '<div style="color:rgba(253,246,240,0.3);text-align:center;padding:60px;grid-column:1/-1;font-size:14px;">No products yet — add your first piece!</div>';
+    return;
+  }
+  grid.innerHTML = list.map(p => {
+    const disc = p.mrp && p.price < p.mrp ? Math.round((1-p.price/p.mrp)*100) : 0;
+    return `
+    <div class="product-card">
+      <div class="product-img-wrap">
+        <img src="${p.img}" alt="${p.name}" loading="lazy">
+        ${p.badge ? `<div class="product-badge-tag ${p.badge}">${p.badge.toUpperCase()}</div>` : ''}
+        <div class="product-wish">♡</div>
+        <div class="product-overlay"><button class="product-quick-add">Add to Cart</button></div>
+      </div>
+      <div class="product-info">
+        <div class="product-category">${p.cat}</div>
+        <div class="product-name">${p.name}</div>
+        <div class="product-material">${p.mat}</div>
+        <div class="product-footer">
+          <div class="product-prices">
+            <span class="product-price">₹${p.price.toLocaleString('en-IN')}</span>
+            ${p.mrp ? `<span class="product-mrp">₹${p.mrp.toLocaleString('en-IN')}</span>` : ''}
+            ${disc ? `<span class="product-discount">${disc}% off</span>` : ''}
+          </div>
+        </div>
+      </div>
+    </div>`;
+  }).join('');
+  // Re-apply reveal
+  grid.querySelectorAll('.product-card').forEach((c, i) => {
+    c.style.opacity = '0'; c.style.transform = 'translateY(30px)';
+    c.style.transition = `opacity 0.5s ${i*0.08}s ease, transform 0.5s ${i*0.08}s ease`;
+    setTimeout(() => { c.style.opacity = '1'; c.style.transform = 'translateY(0)'; }, 80);
+  });
+}
+
+function filterProducts(cat, btn) {
+  document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  activeFilter = cat;
+  renderProducts(cat === 'all' ? null : cat);
+}
+
+function previewImgs(input) {
+  const row = document.getElementById('imgThumbsRow');
+  row.innerHTML = '';
+  imgData = {};
+  Array.from(input.files).forEach((f, i) => {
+    const reader = new FileReader();
+    reader.onload = e => {
+      if (i === 0) imgData.main = e.target.result;
+      const img = document.createElement('img');
+      img.className = 'img-thumb'; img.src = e.target.result;
+      row.appendChild(img);
+    };
+    reader.readAsDataURL(f);
+  });
+}
+
+function saveProduct() {
+  const name = document.getElementById('pName').value.trim();
+  const price = +document.getElementById('pPrice').value;
+  if (!name || !price) { alert('Please enter at least a product name and price.'); return; }
+  const p = {
+    id: Date.now(),
+    name, cat: document.getElementById('pCat').value,
+    price, mrp: +document.getElementById('pMrp').value || null,
+    mat: document.getElementById('pMat').value,
+    badge: document.getElementById('pBadge').value,
+    desc: document.getElementById('pDesc').value,
+    img: imgData.main || 'https://images.unsplash.com/photo-1602173574767-37ac01994b2a?w=600&q=80',
+    stock: document.getElementById('pStock').value,
+    feat: document.getElementById('pFeat').value,
+  };
+  products.unshift(p);
+  saveLocal();
+  renderProducts();
+
+  // Reset
+  ['pName','pPrice','pMrp','pMat','pDesc'].forEach(id => document.getElementById(id).value = '');
+  document.getElementById('pCat').value = '';
+  document.getElementById('pBadge').value = '';
+  document.getElementById('pStock').value = 'In Stock';
+  document.getElementById('pFeat').value = 'yes';
+  document.getElementById('imgThumbsRow').innerHTML = '';
+  document.getElementById('pImgs').value = '';
+  imgData = {};
+
+  const flash = document.getElementById('successFlash');
+  flash.style.display = 'block';
+  setTimeout(() => flash.style.display = 'none', 3500);
+}
+
+function renderPList() {
+  const el = document.getElementById('pListEl');
+  if (!products.length) { el.innerHTML = '<div style="color:rgba(253,246,240,0.3);text-align:center;padding:48px;">No products added yet.</div>'; return; }
+  el.innerHTML = products.map(p => `
+    <div class="plist-item">
+      <img class="plist-thumb" src="${p.img}" alt="${p.name}">
+      <div class="plist-info">
+        <div class="plist-name">${p.name}</div>
+        <div class="plist-meta">${p.cat || 'Uncategorized'} · ₹${p.price.toLocaleString('en-IN')} · ${p.stock} · ${p.feat==='yes'?'Featured':'Hidden'}</div>
+      </div>
+      <button class="plist-del" onclick="delProduct(${p.id})">Delete</button>
+    </div>`).join('');
+}
+
+function delProduct(id) {
+  if (!confirm('Remove this product?')) return;
+  products = products.filter(p => p.id !== id);
+  saveLocal();
+  renderProducts();
+  renderPList();
+}
+
+function openAdmin() {
+  document.getElementById('adminOverlay').classList.add('open');
+  renderPList();
+}
+function closeAdmin() { document.getElementById('adminOverlay').classList.remove('open'); }
+function outsideClose(e) { if (e.target === document.getElementById('adminOverlay')) closeAdmin(); }
+
+function switchAtab(tab, btn) {
+  document.querySelectorAll('.atab').forEach(b => b.classList.remove('active'));
+  document.querySelectorAll('.tcontent').forEach(c => c.classList.remove('active'));
+  btn.classList.add('active');
+  document.getElementById('tc-'+tab).classList.add('active');
+  if (tab === 'manage') renderPList();
+}
+
+// Init
+renderProducts();
+</script>
+</body>
+</html>

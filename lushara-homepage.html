@@ -1,0 +1,981 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Lushara — Anti-Tarnish Fine Jewellery</title>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Jost:wght@200;300;400&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --blush:       #f5d9d0;
+      --blush-deep:  #ebbfb0;
+      --blush-pale:  #fdf2ee;
+      --gold:        #c9a84c;
+      --gold-light:  #e8cc84;
+      --gold-pale:   #f7eed9;
+      --ivory:       #faf6f1;
+      --dark:        #2b2017;
+      --mid:         #7a6145;
+      --serif:       'Cormorant Garamond', Georgia, serif;
+      --sans:        'Jost', sans-serif;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: var(--sans);
+      background: var(--ivory);
+      color: var(--dark);
+      cursor: none;
+      overflow-x: hidden;
+    }
+
+    /* Custom cursor */
+    .cursor {
+      position: fixed; top: 0; left: 0; pointer-events: none; z-index: 9999;
+    }
+    .cursor-dot {
+      position: absolute;
+      width: 8px; height: 8px; border-radius: 50%;
+      background: var(--gold);
+      transform: translate(-50%, -50%);
+    }
+    .cursor-ring {
+      position: absolute;
+      width: 36px; height: 36px; border-radius: 50%;
+      border: 1px solid var(--gold);
+      transform: translate(-50%, -50%);
+      transition: all .35s cubic-bezier(.23,1,.32,1);
+      opacity: .7;
+    }
+
+    /* Nav */
+    nav {
+      position: fixed; top: 0; width: 100%; z-index: 100;
+      padding: 22px 60px;
+      display: flex; align-items: center; justify-content: space-between;
+      transition: background .4s, box-shadow .4s;
+    }
+    nav.scrolled {
+      background: rgba(250,246,241,.94);
+      backdrop-filter: blur(12px);
+      box-shadow: 0 1px 0 rgba(201,168,76,.2);
+    }
+    .nav-logo {
+      font-family: var(--serif);
+      font-size: 1.75rem;
+      font-weight: 300;
+      letter-spacing: .18em;
+      color: var(--dark);
+      text-decoration: none;
+    }
+    .nav-logo span { color: var(--gold); }
+    .nav-links { display: flex; gap: 40px; list-style: none; }
+    .nav-links a {
+      font-family: var(--sans); font-weight: 300; font-size: .72rem;
+      letter-spacing: .22em; text-transform: uppercase;
+      color: var(--dark); text-decoration: none;
+      position: relative; padding-bottom: 3px;
+    }
+    .nav-links a::after {
+      content: ''; position: absolute; bottom: 0; left: 0;
+      width: 0; height: 1px; background: var(--gold);
+      transition: width .3s ease;
+    }
+    .nav-links a:hover::after { width: 100%; }
+    .nav-cta {
+      font-family: var(--sans); font-weight: 300; font-size: .7rem;
+      letter-spacing: .2em; text-transform: uppercase;
+      padding: 10px 26px; border: 1px solid var(--gold);
+      color: var(--gold); text-decoration: none;
+      transition: all .3s ease;
+    }
+    .nav-cta:hover { background: var(--gold); color: var(--ivory); }
+
+    /* Hero */
+    .hero {
+      min-height: 100vh;
+      background: linear-gradient(135deg, var(--blush-pale) 0%, var(--gold-pale) 55%, var(--blush) 100%);
+      display: grid; grid-template-columns: 1fr 1fr;
+      align-items: center; overflow: hidden; position: relative;
+    }
+    .hero::before {
+      content: '';
+      position: absolute; inset: 0;
+      background:
+        radial-gradient(ellipse 60% 50% at 75% 50%, rgba(201,168,76,.12) 0%, transparent 70%),
+        radial-gradient(ellipse 40% 60% at 20% 80%, rgba(235,191,176,.4) 0%, transparent 60%);
+      pointer-events: none;
+    }
+    .hero-text {
+      padding: 120px 60px 80px 80px;
+      position: relative; z-index: 2;
+      animation: fadeUp .9s ease both;
+    }
+    .hero-eyebrow {
+      font-family: var(--sans); font-weight: 300; font-size: .68rem;
+      letter-spacing: .35em; text-transform: uppercase; color: var(--gold);
+      margin-bottom: 28px;
+      display: flex; align-items: center; gap: 14px;
+    }
+    .hero-eyebrow::before {
+      content: ''; display: inline-block;
+      width: 40px; height: 1px; background: var(--gold);
+    }
+    .hero-title {
+      font-family: var(--serif); font-weight: 300;
+      font-size: clamp(3.4rem, 5.5vw, 5.8rem);
+      line-height: 1.05; letter-spacing: .02em;
+      color: var(--dark); margin-bottom: 30px;
+    }
+    .hero-title em {
+      font-style: italic; color: var(--gold);
+      display: block;
+    }
+    .hero-sub {
+      font-family: var(--sans); font-weight: 200; font-size: .95rem;
+      line-height: 1.85; color: var(--mid);
+      max-width: 400px; margin-bottom: 52px; letter-spacing: .03em;
+    }
+    .hero-actions { display: flex; gap: 20px; align-items: center; }
+    .btn-primary {
+      font-family: var(--sans); font-weight: 300; font-size: .72rem;
+      letter-spacing: .25em; text-transform: uppercase;
+      padding: 16px 44px; background: var(--gold);
+      color: var(--ivory); text-decoration: none;
+      border: 1px solid var(--gold);
+      transition: all .35s ease; position: relative; overflow: hidden;
+      display: inline-block;
+    }
+    .btn-primary::before {
+      content: ''; position: absolute; inset: 0;
+      background: var(--dark); transform: translateX(-101%);
+      transition: transform .35s ease;
+    }
+    .btn-primary:hover::before { transform: translateX(0); }
+    .btn-primary span { position: relative; z-index: 1; }
+    .btn-ghost {
+      font-family: var(--sans); font-weight: 300; font-size: .72rem;
+      letter-spacing: .25em; text-transform: uppercase;
+      color: var(--dark); text-decoration: none;
+      display: inline-flex; align-items: center; gap: 10px;
+      border-bottom: 1px solid rgba(43,32,23,.25);
+      padding-bottom: 2px; transition: color .3s, border-color .3s;
+    }
+    .btn-ghost:hover { color: var(--gold); border-color: var(--gold); }
+    .btn-ghost .arrow { transition: transform .3s; }
+    .btn-ghost:hover .arrow { transform: translateX(5px); }
+
+    /* Hero visual */
+    .hero-visual {
+      position: relative; height: 100vh;
+      display: flex; align-items: center; justify-content: center;
+      animation: fadeIn 1.2s ease both;
+    }
+    .hero-ring {
+      position: absolute;
+      border-radius: 50%; border: 1px solid rgba(201,168,76,.25);
+      animation: rotateRing 22s linear infinite;
+    }
+    .hero-ring:nth-child(1) { width: 420px; height: 420px; }
+    .hero-ring:nth-child(2) { width: 560px; height: 560px; border-style: dashed; animation-direction: reverse; animation-duration: 30s; opacity: .5; }
+    .hero-ring:nth-child(3) { width: 700px; height: 700px; animation-duration: 40s; opacity: .25; }
+    @keyframes rotateRing { to { transform: rotate(360deg); } }
+
+    .hero-jewel-wrap {
+      position: relative; z-index: 2;
+      width: 320px; height: 320px;
+    }
+    .jewel-bg {
+      width: 100%; height: 100%; border-radius: 50%;
+      background: radial-gradient(circle at 35% 35%, var(--blush) 0%, var(--blush-deep) 55%, rgba(201,168,76,.35) 100%);
+      box-shadow:
+        0 30px 80px rgba(201,168,76,.22),
+        0 8px 32px rgba(43,32,23,.12),
+        inset 0 2px 6px rgba(255,255,255,.6);
+      display: flex; align-items: center; justify-content: center;
+      animation: floatBob 6s ease-in-out infinite;
+    }
+    @keyframes floatBob {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-14px); }
+    }
+    .jewel-icon { font-size: 5rem; filter: drop-shadow(0 4px 12px rgba(201,168,76,.4)); }
+
+    /* Marquee */
+    .marquee-strip {
+      background: var(--gold); padding: 14px 0; overflow: hidden;
+      white-space: nowrap;
+    }
+    .marquee-inner {
+      display: inline-block;
+      animation: marquee 20s linear infinite;
+    }
+    .marquee-inner span {
+      font-family: var(--serif); font-style: italic;
+      font-size: 1rem; color: var(--ivory);
+      padding: 0 40px; letter-spacing: .08em;
+    }
+    .marquee-inner .dot { color: rgba(255,255,255,.5); font-style: normal; }
+    @keyframes marquee { to { transform: translateX(-50%); } }
+
+    /* Promise section */
+    .promise {
+      padding: 120px 80px;
+      display: grid; grid-template-columns: 1fr 1fr; gap: 100px;
+      align-items: center;
+    }
+    .promise-card {
+      background: linear-gradient(135deg, var(--blush-pale), var(--gold-pale));
+      border: 1px solid rgba(201,168,76,.25);
+      padding: 60px 50px;
+      position: relative;
+    }
+    .promise-card::before {
+      content: ''; position: absolute;
+      top: -12px; left: -12px; right: 12px; bottom: 12px;
+      border: 1px solid rgba(201,168,76,.15);
+      pointer-events: none;
+    }
+    .promise-card-icon { font-size: 2.5rem; margin-bottom: 20px; }
+    .promise-card h3 {
+      font-family: var(--serif); font-weight: 400; font-size: 1.5rem;
+      letter-spacing: .05em; margin-bottom: 14px; color: var(--dark);
+    }
+    .promise-card p {
+      font-family: var(--sans); font-weight: 200; font-size: .88rem;
+      line-height: 1.9; color: var(--mid); letter-spacing: .02em;
+    }
+    .promise-badge {
+      position: absolute; bottom: -28px; right: -28px;
+      width: 100px; height: 100px; border-radius: 50%;
+      background: var(--gold);
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+      color: var(--ivory); text-align: center;
+      box-shadow: 0 8px 30px rgba(201,168,76,.35);
+    }
+    .promise-badge .num {
+      font-family: var(--serif); font-size: 1.6rem; font-weight: 300; line-height: 1;
+    }
+    .promise-badge .lbl {
+      font-family: var(--sans); font-size: .55rem; letter-spacing: .15em;
+      text-transform: uppercase; opacity: .85;
+    }
+    .section-label {
+      font-family: var(--sans); font-weight: 300; font-size: .68rem;
+      letter-spacing: .35em; text-transform: uppercase; color: var(--gold);
+      margin-bottom: 24px;
+      display: flex; align-items: center; gap: 14px;
+    }
+    .section-label::before {
+      content: ''; display: inline-block;
+      width: 30px; height: 1px; background: var(--gold);
+    }
+    .section-title {
+      font-family: var(--serif); font-weight: 300;
+      font-size: clamp(2rem, 3.5vw, 3.2rem);
+      line-height: 1.15; letter-spacing: .02em;
+      color: var(--dark); margin-bottom: 24px;
+    }
+    .section-title em { font-style: italic; color: var(--gold); }
+    .section-body {
+      font-family: var(--sans); font-weight: 200; font-size: .92rem;
+      line-height: 1.9; color: var(--mid); margin-bottom: 36px;
+    }
+    .pillars { display: flex; flex-direction: column; gap: 18px; margin-bottom: 40px; }
+    .pillar {
+      display: flex; align-items: flex-start; gap: 18px;
+      padding: 18px 22px;
+      border-left: 2px solid transparent;
+      transition: border-color .3s, background .3s;
+      cursor: default;
+    }
+    .pillar:hover {
+      border-left-color: var(--gold);
+      background: rgba(201,168,76,.05);
+    }
+    .pillar-icon { font-size: 1.4rem; flex-shrink: 0; margin-top: 2px; }
+    .pillar h4 {
+      font-family: var(--serif); font-weight: 400; font-size: 1.05rem;
+      letter-spacing: .04em; margin-bottom: 4px; color: var(--dark);
+    }
+    .pillar p {
+      font-family: var(--sans); font-weight: 200; font-size: .82rem;
+      line-height: 1.7; color: var(--mid);
+    }
+
+    /* Collections */
+    .collections { padding: 100px 80px; background: var(--blush-pale); }
+    .collections-header { text-align: center; margin-bottom: 70px; }
+    .collections-grid {
+      display: grid; grid-template-columns: repeat(3, 1fr); gap: 28px;
+    }
+    .collection-card {
+      position: relative; overflow: hidden; cursor: pointer;
+    }
+    .collection-card-inner {
+      aspect-ratio: 3/4;
+      background: linear-gradient(160deg, var(--blush) 0%, var(--gold-pale) 100%);
+      display: flex; align-items: center; justify-content: center;
+      transition: transform .6s cubic-bezier(.23,1,.32,1);
+      position: relative; overflow: hidden;
+    }
+    .collection-card:hover .collection-card-inner { transform: scale(1.04); }
+    .collection-card-inner::after {
+      content: ''; position: absolute; inset: 0;
+      background: linear-gradient(to top, rgba(43,32,23,.55) 0%, transparent 50%);
+    }
+    .coll-emoji {
+      font-size: 5rem;
+      filter: drop-shadow(0 6px 20px rgba(201,168,76,.5));
+      animation: floatBob 5s ease-in-out infinite;
+    }
+    .collection-card:nth-child(2) .coll-emoji { animation-delay: -2s; }
+    .collection-card:nth-child(3) .coll-emoji { animation-delay: -4s; }
+    .collection-info {
+      position: absolute; bottom: 0; left: 0; right: 0;
+      padding: 30px 26px 28px; z-index: 2;
+    }
+    .collection-info h3 {
+      font-family: var(--serif); font-weight: 300; font-size: 1.6rem;
+      color: var(--ivory); letter-spacing: .06em; margin-bottom: 6px;
+    }
+    .collection-info p {
+      font-family: var(--sans); font-weight: 200; font-size: .75rem;
+      letter-spacing: .18em; text-transform: uppercase; color: var(--blush);
+    }
+    .collection-tag {
+      position: absolute; top: 22px; right: 22px; z-index: 2;
+      background: var(--gold); color: var(--ivory);
+      font-family: var(--sans); font-weight: 300; font-size: .62rem;
+      letter-spacing: .18em; text-transform: uppercase;
+      padding: 6px 14px;
+    }
+
+    /* Featured */
+    .featured { padding: 120px 80px; }
+    .featured-header {
+      display: flex; justify-content: space-between; align-items: flex-end;
+      margin-bottom: 60px;
+    }
+    .products-grid {
+      display: grid; grid-template-columns: repeat(4, 1fr); gap: 24px;
+    }
+    .product-card { position: relative; }
+    .product-img {
+      aspect-ratio: 1;
+      background: linear-gradient(145deg, var(--blush-pale), var(--gold-pale));
+      display: flex; align-items: center; justify-content: center;
+      overflow: hidden; position: relative; margin-bottom: 18px;
+    }
+    .product-img::before {
+      content: ''; position: absolute; inset: 0;
+      background: radial-gradient(circle at 35% 30%, rgba(255,255,255,.5) 0%, transparent 55%);
+    }
+    .product-img .p-emoji {
+      font-size: 3.5rem;
+      transition: transform .5s cubic-bezier(.23,1,.32,1);
+      filter: drop-shadow(0 4px 14px rgba(201,168,76,.4));
+    }
+    .product-card:hover .p-emoji { transform: scale(1.15) rotate(-5deg); }
+    .product-badge {
+      position: absolute; top: 14px; left: 14px;
+      background: var(--blush-deep); color: var(--dark);
+      font-family: var(--sans); font-weight: 300; font-size: .6rem;
+      letter-spacing: .15em; text-transform: uppercase;
+      padding: 5px 12px;
+    }
+    .wishlist-btn {
+      position: absolute; top: 14px; right: 14px;
+      width: 36px; height: 36px; border-radius: 50%;
+      background: rgba(250,246,241,.85); border: none; cursor: pointer;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1rem; transition: background .3s, transform .3s;
+    }
+    .wishlist-btn:hover { background: var(--gold-pale); transform: scale(1.1); }
+    .product-name {
+      font-family: var(--serif); font-weight: 400; font-size: 1.05rem;
+      letter-spacing: .04em; color: var(--dark); margin-bottom: 6px;
+    }
+    .product-sub {
+      font-family: var(--sans); font-weight: 200; font-size: .75rem;
+      letter-spacing: .12em; text-transform: uppercase; color: var(--mid);
+      margin-bottom: 10px;
+    }
+    .product-price {
+      font-family: var(--serif); font-size: 1.15rem;
+      color: var(--gold); letter-spacing: .04em;
+    }
+    .shop-all-wrap { text-align: center; margin-top: 52px; }
+
+    /* Why us */
+    .why { padding: 100px 80px; background: var(--dark); overflow: hidden; position: relative; }
+    .why::before {
+      content: 'LUSHARA';
+      position: absolute; top: 50%; left: 50%; transform: translate(-50%,-50%);
+      font-family: var(--serif); font-size: 18vw; font-weight: 300;
+      color: rgba(201,168,76,.04); white-space: nowrap; pointer-events: none;
+      letter-spacing: .2em;
+    }
+    .why-grid {
+      display: grid; grid-template-columns: repeat(4, 1fr); gap: 2px;
+      position: relative; z-index: 1;
+    }
+    .why-item {
+      padding: 50px 36px;
+      border-right: 1px solid rgba(201,168,76,.15);
+      transition: background .3s;
+    }
+    .why-item:last-child { border-right: none; }
+    .why-item:hover { background: rgba(201,168,76,.05); }
+    .why-num {
+      font-family: var(--serif); font-size: 3rem; font-weight: 300;
+      color: rgba(201,168,76,.3); line-height: 1; margin-bottom: 22px;
+    }
+    .why-title {
+      font-family: var(--serif); font-size: 1.25rem; font-weight: 400;
+      color: var(--ivory); margin-bottom: 14px; letter-spacing: .04em;
+    }
+    .why-text {
+      font-family: var(--sans); font-weight: 200; font-size: .82rem;
+      line-height: 1.85; color: rgba(250,246,241,.5); letter-spacing: .02em;
+    }
+    .why-header { text-align: center; margin-bottom: 70px; position: relative; z-index: 1; }
+    .why-header .section-label { justify-content: center; }
+    .why-header .section-label::before { display: none; }
+    .why-header .section-title { color: var(--ivory); }
+    .why-header .section-title em { color: var(--gold); }
+
+    /* Testimonials */
+    .testimonials { padding: 110px 80px; background: var(--blush-pale); }
+    .testi-header { text-align: center; margin-bottom: 70px; }
+    .testi-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 28px; }
+    .testi-card {
+      background: var(--ivory); padding: 44px 36px;
+      border-bottom: 3px solid var(--gold);
+      transition: transform .35s ease, box-shadow .35s ease;
+    }
+    .testi-card:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 20px 50px rgba(201,168,76,.15);
+    }
+    .stars { color: var(--gold); font-size: 1rem; letter-spacing: 3px; margin-bottom: 22px; }
+    .testi-quote {
+      font-family: var(--serif); font-style: italic; font-size: 1.05rem;
+      line-height: 1.75; color: var(--dark); margin-bottom: 28px;
+      letter-spacing: .02em;
+    }
+    .testi-author { display: flex; align-items: center; gap: 14px; }
+    .testi-avatar {
+      width: 42px; height: 42px; border-radius: 50%;
+      background: linear-gradient(135deg, var(--blush), var(--gold-pale));
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.1rem;
+    }
+    .testi-name {
+      font-family: var(--sans); font-weight: 300; font-size: .8rem;
+      letter-spacing: .12em; text-transform: uppercase; color: var(--dark);
+    }
+    .testi-loc {
+      font-family: var(--sans); font-weight: 200; font-size: .72rem;
+      color: var(--mid); letter-spacing: .06em;
+    }
+
+    /* CTA Banner */
+    .cta-banner {
+      padding: 110px 80px;
+      background: linear-gradient(110deg, var(--blush) 0%, var(--gold-pale) 50%, var(--blush-deep) 100%);
+      text-align: center; position: relative; overflow: hidden;
+    }
+    .cta-banner::before {
+      content: '';
+      position: absolute; top: 50%; left: 50%;
+      width: 600px; height: 600px; border-radius: 50%;
+      background: radial-gradient(circle, rgba(201,168,76,.2) 0%, transparent 60%);
+      transform: translate(-50%,-50%);
+      pointer-events: none;
+    }
+    .cta-title {
+      font-family: var(--serif); font-weight: 300;
+      font-size: clamp(2.2rem, 4vw, 4rem);
+      line-height: 1.15; letter-spacing: .03em;
+      color: var(--dark); margin-bottom: 22px;
+    }
+    .cta-title em { font-style: italic; color: var(--gold); }
+    .cta-sub {
+      font-family: var(--sans); font-weight: 200; font-size: .95rem;
+      color: var(--mid); max-width: 520px; margin: 0 auto 48px; line-height: 1.8;
+    }
+    .cta-actions { display: flex; gap: 20px; justify-content: center; align-items: center; }
+
+    /* Footer */
+    footer { background: var(--dark); padding: 80px 80px 40px; }
+    .footer-top {
+      display: grid; grid-template-columns: 2fr 1fr 1fr 1fr; gap: 60px;
+      padding-bottom: 60px; border-bottom: 1px solid rgba(201,168,76,.15);
+      margin-bottom: 40px;
+    }
+    .footer-brand p {
+      font-family: var(--sans); font-weight: 200; font-size: .85rem;
+      line-height: 1.85; color: rgba(250,246,241,.45);
+      margin-top: 18px; margin-bottom: 28px; max-width: 280px;
+    }
+    .social-links { display: flex; gap: 14px; }
+    .social-links a {
+      width: 36px; height: 36px; border-radius: 50%;
+      border: 1px solid rgba(201,168,76,.3);
+      display: flex; align-items: center; justify-content: center;
+      font-size: .9rem; color: rgba(250,246,241,.5);
+      text-decoration: none; transition: all .3s;
+    }
+    .social-links a:hover {
+      border-color: var(--gold); color: var(--gold);
+      background: rgba(201,168,76,.1);
+    }
+    .footer-col h4 {
+      font-family: var(--sans); font-weight: 300; font-size: .7rem;
+      letter-spacing: .28em; text-transform: uppercase;
+      color: var(--gold); margin-bottom: 24px;
+    }
+    .footer-col ul { list-style: none; display: flex; flex-direction: column; gap: 12px; }
+    .footer-col ul a {
+      font-family: var(--sans); font-weight: 200; font-size: .82rem;
+      color: rgba(250,246,241,.45); text-decoration: none; letter-spacing: .04em;
+      transition: color .3s;
+    }
+    .footer-col ul a:hover { color: var(--gold); }
+    .footer-bottom {
+      display: flex; justify-content: space-between; align-items: center;
+    }
+    .footer-bottom p {
+      font-family: var(--sans); font-weight: 200; font-size: .75rem;
+      color: rgba(250,246,241,.28); letter-spacing: .06em;
+    }
+    .amazon-badge {
+      display: flex; align-items: center; gap: 10px;
+      padding: 8px 18px; border: 1px solid rgba(201,168,76,.2);
+      text-decoration: none; transition: border-color .3s;
+    }
+    .amazon-badge:hover { border-color: var(--gold); }
+    .amazon-badge span {
+      font-family: var(--sans); font-weight: 200; font-size: .7rem;
+      letter-spacing: .15em; text-transform: uppercase;
+      color: rgba(250,246,241,.45);
+    }
+    .amazon-badge .ab-icon { font-size: 1.2rem; }
+
+    /* Shared helpers */
+    .gold-divider {
+      width: 60px; height: 1px; background: var(--gold);
+      margin: 0 auto 50px;
+    }
+    .center-label {
+      display: flex; align-items: center; justify-content: center; gap: 14px;
+    }
+    .center-label::before, .center-label::after {
+      content: ''; display: inline-block;
+      width: 30px; height: 1px; background: var(--gold);
+    }
+
+    /* Animations */
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(30px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; } to { opacity: 1; }
+    }
+    .reveal {
+      opacity: 0; transform: translateY(28px);
+      transition: opacity .7s ease, transform .7s ease;
+    }
+    .reveal.visible { opacity: 1; transform: translateY(0); }
+  </style>
+</head>
+<body>
+
+<!-- Custom Cursor -->
+<div class="cursor" id="cursor">
+  <div class="cursor-ring" id="cursorRing"></div>
+  <div class="cursor-dot" id="cursorDot"></div>
+</div>
+
+<!-- Navigation -->
+<nav id="navbar">
+  <a href="#" class="nav-logo">LUSH<span>A</span>RA</a>
+  <ul class="nav-links">
+    <li><a href="#collections">Collections</a></li>
+    <li><a href="#featured">Shop</a></li>
+    <li><a href="#promise">Our Promise</a></li>
+    <li><a href="#testimonials">Reviews</a></li>
+  </ul>
+  <a href="https://www.smartbiz.in/Lushara" target="_blank" class="nav-cta">Shop on Amazon</a>
+</nav>
+
+<!-- Hero -->
+<section class="hero">
+  <div class="hero-text">
+    <div class="hero-eyebrow">Anti-Tarnish Fine Jewellery</div>
+    <h1 class="hero-title">
+      Brilliance<br>That <em>Lasts Forever</em>
+    </h1>
+    <p class="hero-sub">
+      Exquisite jewellery crafted to retain its radiance. Lushara's anti-tarnish technology ensures your pieces shine as brilliantly as the day you first wore them.
+    </p>
+    <div class="hero-actions">
+      <a href="https://www.smartbiz.in/Lushara" target="_blank" class="btn-primary"><span>Explore Collection</span></a>
+      <a href="#promise" class="btn-ghost">Our Craft <span class="arrow">→</span></a>
+    </div>
+  </div>
+  <div class="hero-visual">
+    <div class="hero-ring"></div>
+    <div class="hero-ring"></div>
+    <div class="hero-ring"></div>
+    <div class="hero-jewel-wrap">
+      <div class="jewel-bg">
+        <span class="jewel-icon">💍</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Marquee Strip -->
+<div class="marquee-strip" aria-hidden="true">
+  <div class="marquee-inner">
+    <span>Anti-Tarnish Technology</span><span class="dot">  ✦  </span>
+    <span>Luxury Craftsmanship</span><span class="dot">  ✦  </span>
+    <span>Timeless Beauty</span><span class="dot">  ✦  </span>
+    <span>Ethically Sourced</span><span class="dot">  ✦  </span>
+    <span>Lifetime Radiance</span><span class="dot">  ✦  </span>
+    <span>Anti-Tarnish Technology</span><span class="dot">  ✦  </span>
+    <span>Luxury Craftsmanship</span><span class="dot">  ✦  </span>
+    <span>Timeless Beauty</span><span class="dot">  ✦  </span>
+    <span>Ethically Sourced</span><span class="dot">  ✦  </span>
+    <span>Lifetime Radiance</span><span class="dot">  ✦  </span>
+    <span>Anti-Tarnish Technology</span><span class="dot">  ✦  </span>
+    <span>Luxury Craftsmanship</span><span class="dot">  ✦  </span>
+    <span>Timeless Beauty</span><span class="dot">  ✦  </span>
+    <span>Ethically Sourced</span><span class="dot">  ✦  </span>
+    <span>Lifetime Radiance</span><span class="dot">  ✦  </span>
+  </div>
+</div>
+
+<!-- Our Promise -->
+<section class="promise" id="promise">
+  <div class="promise-visual reveal">
+    <div class="promise-card">
+      <div class="promise-card-icon">🛡️</div>
+      <h3>Anti-Tarnish Guarantee</h3>
+      <p>Every Lushara piece is treated with our proprietary anti-tarnish coating — an invisible shield that preserves your jewellery's brilliant finish against moisture, air, and daily wear.</p>
+      <div class="promise-badge">
+        <div class="num">2yr</div>
+        <div class="lbl">Guarantee</div>
+      </div>
+    </div>
+  </div>
+  <div class="promise-content reveal">
+    <div class="section-label">The Lushara Difference</div>
+    <h2 class="section-title">Jewellery That <em>Remembers</em> Its Beauty</h2>
+    <p class="section-body">We believe luxury isn't just about how something looks on day one — it's about how it endures. Every Lushara piece is engineered to maintain its brilliance for years to come.</p>
+    <div class="pillars">
+      <div class="pillar">
+        <div class="pillar-icon">✨</div>
+        <div>
+          <h4>Permanent Lustre</h4>
+          <p>Our nano-coating technology bonds at the molecular level, ensuring the sheen never fades even through years of wear.</p>
+        </div>
+      </div>
+      <div class="pillar">
+        <div class="pillar-icon">🌿</div>
+        <div>
+          <h4>Skin-Safe Metals</h4>
+          <p>Hypoallergenic materials tested to the highest dermatological standards — safe for all skin types, all day, every day.</p>
+        </div>
+      </div>
+      <div class="pillar">
+        <div class="pillar-icon">🏆</div>
+        <div>
+          <h4>Artisan-Crafted</h4>
+          <p>Each piece passes through the hands of skilled artisans before it reaches yours. No shortcuts, no compromises.</p>
+        </div>
+      </div>
+    </div>
+    <a href="https://www.smartbiz.in/Lushara" target="_blank" class="btn-primary"><span>Discover Our Story</span></a>
+  </div>
+</section>
+
+<!-- Collections -->
+<section class="collections" id="collections">
+  <div class="collections-header reveal">
+    <div class="section-label center-label" style="margin-bottom:18px;">Curated Collections</div>
+    <h2 class="section-title">Jewellery for <em>Every Story</em></h2>
+    <div class="gold-divider"></div>
+  </div>
+  <div class="collections-grid">
+    <div class="collection-card reveal" onclick="window.open('https://www.smartbiz.in/Lushara','_blank')">
+      <div class="collection-card-inner">
+        <span class="coll-emoji">💍</span>
+        <div class="collection-info">
+          <h3>Eternal Rings</h3>
+          <p>12 Designs Available</p>
+        </div>
+        <span class="collection-tag">Bestseller</span>
+      </div>
+    </div>
+    <div class="collection-card reveal" onclick="window.open('https://www.smartbiz.in/Lushara','_blank')">
+      <div class="collection-card-inner" style="background:linear-gradient(160deg,#f2e0d0 0%,#e8d5b0 100%);">
+        <span class="coll-emoji">📿</span>
+        <div class="collection-info">
+          <h3>Golden Chains</h3>
+          <p>8 Designs Available</p>
+        </div>
+        <span class="collection-tag">New In</span>
+      </div>
+    </div>
+    <div class="collection-card reveal" onclick="window.open('https://www.smartbiz.in/Lushara','_blank')">
+      <div class="collection-card-inner" style="background:linear-gradient(160deg,#eed5c5 0%,#dfc5a0 100%);">
+        <span class="coll-emoji">✨</span>
+        <div class="collection-info">
+          <h3>Signature Sets</h3>
+          <p>Matched Jewellery Sets</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Featured Products -->
+<section class="featured" id="featured">
+  <div class="featured-header reveal">
+    <div>
+      <div class="section-label">Handpicked For You</div>
+      <h2 class="section-title">Most <em>Loved</em> Pieces</h2>
+    </div>
+    <a href="https://www.smartbiz.in/Lushara" target="_blank" class="btn-ghost">View All <span class="arrow">→</span></a>
+  </div>
+  <div class="products-grid">
+    <div class="product-card reveal">
+      <div class="product-img">
+        <span class="p-emoji">💍</span>
+        <span class="product-badge">Bestseller</span>
+        <button class="wishlist-btn" aria-label="Wishlist">♡</button>
+      </div>
+      <div class="product-name">Aurora Solitaire Ring</div>
+      <div class="product-sub">Anti-Tarnish · Gold Plated</div>
+      <div class="product-price">₹ 1,299</div>
+    </div>
+    <div class="product-card reveal">
+      <div class="product-img" style="background:linear-gradient(145deg,#fdf2ee,#f2e5cc);">
+        <span class="p-emoji">📿</span>
+        <span class="product-badge">New In</span>
+        <button class="wishlist-btn" aria-label="Wishlist">♡</button>
+      </div>
+      <div class="product-name">Celestia Chain</div>
+      <div class="product-sub">Anti-Tarnish · 22K Finish</div>
+      <div class="product-price">₹ 1,899</div>
+    </div>
+    <div class="product-card reveal">
+      <div class="product-img" style="background:linear-gradient(145deg,#f5e5dc,#ecdfc0);">
+        <span class="p-emoji">💛</span>
+        <span class="product-badge">Top Rated</span>
+        <button class="wishlist-btn" aria-label="Wishlist">♡</button>
+      </div>
+      <div class="product-name">Lumina Stud Earrings</div>
+      <div class="product-sub">Anti-Tarnish · Rose Gold</div>
+      <div class="product-price">₹ 899</div>
+    </div>
+    <div class="product-card reveal">
+      <div class="product-img" style="background:linear-gradient(145deg,#fdf0e8,#f0e5ce);">
+        <span class="p-emoji">💎</span>
+        <button class="wishlist-btn" aria-label="Wishlist">♡</button>
+      </div>
+      <div class="product-name">Radiance Bracelet</div>
+      <div class="product-sub">Anti-Tarnish · Diamond Cut</div>
+      <div class="product-price">₹ 2,199</div>
+    </div>
+  </div>
+  <div class="shop-all-wrap reveal">
+    <a href="https://www.smartbiz.in/Lushara" target="_blank" class="btn-primary"><span>Shop All on Amazon</span></a>
+  </div>
+</section>
+
+<!-- Why Lushara -->
+<section class="why">
+  <div class="why-header reveal">
+    <div class="section-label" style="justify-content:center;">Why Choose Us</div>
+    <h2 class="section-title">The Marks of <em>True Luxury</em></h2>
+  </div>
+  <div class="why-grid">
+    <div class="why-item reveal">
+      <div class="why-num">01</div>
+      <div class="why-title">Anti-Tarnish Science</div>
+      <p class="why-text">Proprietary nano-coating forms an invisible, breathable barrier. Your jewellery stays brilliant through sweat, humidity, and daily life.</p>
+    </div>
+    <div class="why-item reveal">
+      <div class="why-num">02</div>
+      <div class="why-title">Premium Alloys</div>
+      <p class="why-text">Sourced from certified metal suppliers. Every piece meets strict quality benchmarks before our artisans begin their craft.</p>
+    </div>
+    <div class="why-item reveal">
+      <div class="why-num">03</div>
+      <div class="why-title">Luxury Packaging</div>
+      <p class="why-text">Every order arrives in a Lushara signature gift box — because the unboxing experience is the first chapter of your jewellery's story.</p>
+    </div>
+    <div class="why-item reveal">
+      <div class="why-num">04</div>
+      <div class="why-title">Trusted on Amazon</div>
+      <p class="why-text">Shop with confidence through Amazon's trusted buyer protections. Backed by thousands of five-star reviews from customers across India.</p>
+    </div>
+  </div>
+</section>
+
+<!-- Testimonials -->
+<section class="testimonials" id="testimonials">
+  <div class="testi-header reveal">
+    <div class="section-label center-label" style="margin-bottom:18px;">Customer Love</div>
+    <h2 class="section-title">What Our <em>Customers Say</em></h2>
+    <div class="gold-divider"></div>
+  </div>
+  <div class="testi-grid">
+    <div class="testi-card reveal">
+      <div class="stars">★★★★★</div>
+      <p class="testi-quote">"I've had my Lushara ring for over 8 months and it still looks brand new. Not a single dark spot. Absolutely worth every rupee."</p>
+      <div class="testi-author">
+        <div class="testi-avatar">🌸</div>
+        <div>
+          <div class="testi-name">Priya Sharma</div>
+          <div class="testi-loc">Mumbai, Maharashtra</div>
+        </div>
+      </div>
+    </div>
+    <div class="testi-card reveal">
+      <div class="stars">★★★★★</div>
+      <p class="testi-quote">"The packaging felt so luxurious — like receiving a gift from a high-end boutique. The chain is delicate yet incredibly sturdy."</p>
+      <div class="testi-author">
+        <div class="testi-avatar">🌺</div>
+        <div>
+          <div class="testi-name">Aditi Menon</div>
+          <div class="testi-loc">Bangalore, Karnataka</div>
+        </div>
+      </div>
+    </div>
+    <div class="testi-card reveal">
+      <div class="stars">★★★★★</div>
+      <p class="testi-quote">"Finally, affordable jewellery that doesn't turn my skin green or lose its colour. Gifted a set to my sister and she was blown away."</p>
+      <div class="testi-author">
+        <div class="testi-avatar">🌹</div>
+        <div>
+          <div class="testi-name">Kavya Reddy</div>
+          <div class="testi-loc">Hyderabad, Telangana</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA Banner -->
+<section class="cta-banner">
+  <div class="section-label center-label reveal" style="margin-bottom:20px;">Shop Now</div>
+  <h2 class="cta-title reveal">Your Story Deserves <em>Lasting Beauty</em></h2>
+  <p class="cta-sub reveal">Shop the full Lushara collection on Amazon and experience jewellery that shines as brilliantly as your most cherished moments.</p>
+  <div class="cta-actions reveal">
+    <a href="https://www.smartbiz.in/Lushara" target="_blank" class="btn-primary"><span>Shop Now on Amazon</span></a>
+    <a href="#collections" class="btn-ghost">Browse Collections <span class="arrow">→</span></a>
+  </div>
+</section>
+
+<!-- Footer -->
+<footer>
+  <div class="footer-top">
+    <div class="footer-brand">
+      <a href="#" class="nav-logo">LUSH<span>A</span>RA</a>
+      <p>Anti-tarnish fine jewellery crafted for those who believe true beauty never fades. Every piece, a promise of lasting radiance.</p>
+      <div class="social-links">
+        <a href="#" title="Instagram">📷</a>
+        <a href="#" title="Facebook">📘</a>
+        <a href="#" title="Pinterest">📌</a>
+        <a href="#" title="WhatsApp">💬</a>
+      </div>
+    </div>
+    <div class="footer-col">
+      <h4>Shop</h4>
+      <ul>
+        <li><a href="https://www.smartbiz.in/Lushara" target="_blank">All Jewellery</a></li>
+        <li><a href="https://www.smartbiz.in/Lushara" target="_blank">Rings</a></li>
+        <li><a href="https://www.smartbiz.in/Lushara" target="_blank">Necklaces</a></li>
+        <li><a href="https://www.smartbiz.in/Lushara" target="_blank">Earrings</a></li>
+        <li><a href="https://www.smartbiz.in/Lushara" target="_blank">Bracelets</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>About</h4>
+      <ul>
+        <li><a href="#">Our Story</a></li>
+        <li><a href="#">Craftsmanship</a></li>
+        <li><a href="#">Anti-Tarnish Promise</a></li>
+        <li><a href="#">Sustainability</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Support</h4>
+      <ul>
+        <li><a href="https://www.smartbiz.in/Lushara" target="_blank">Orders & Returns</a></li>
+        <li><a href="#">Care Guide</a></li>
+        <li><a href="#">Size Guide</a></li>
+        <li><a href="#">Contact Us</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <p>© 2025 Lushara. All rights reserved. Crafted with care in India.</p>
+    <a href="https://www.smartbiz.in/Lushara" target="_blank" class="amazon-badge">
+      <span class="ab-icon">🛒</span>
+      <span>Available on Amazon India</span>
+    </a>
+  </div>
+</footer>
+
+<script>
+  // Custom cursor
+  const dot = document.getElementById('cursorDot');
+  const ring = document.getElementById('cursorRing');
+  let mx = 0, my = 0, rx = 0, ry = 0;
+  document.addEventListener('mousemove', e => { mx = e.clientX; my = e.clientY; });
+  (function animCursor() {
+    rx += (mx - rx) * 0.12;
+    ry += (my - ry) * 0.12;
+    dot.style.left = mx + 'px'; dot.style.top = my + 'px';
+    ring.style.left = rx + 'px'; ring.style.top = ry + 'px';
+    requestAnimationFrame(animCursor);
+  })();
+
+  // Navbar scroll effect
+  window.addEventListener('scroll', () => {
+    document.getElementById('navbar').classList.toggle('scrolled', window.scrollY > 60);
+  });
+
+  // Scroll reveal
+  const io = new IntersectionObserver(entries => {
+    entries.forEach((e, i) => {
+      if (e.isIntersecting) {
+        setTimeout(() => e.target.classList.add('visible'), i * 90);
+        io.unobserve(e.target);
+      }
+    });
+  }, { threshold: 0.1 });
+  document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+
+  // Wishlist toggle
+  document.querySelectorAll('.wishlist-btn').forEach(btn => {
+    btn.addEventListener('click', e => {
+      e.stopPropagation();
+      const isFav = btn.textContent.trim() === '♥';
+      btn.textContent = isFav ? '♡' : '♥';
+      btn.style.color = isFav ? '' : 'var(--gold)';
+    });
+  });
+</script>
+</body>
+</html>
